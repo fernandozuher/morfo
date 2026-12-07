@@ -304,11 +304,17 @@ class CostTest < Minitest::Test
   end
 
   # O(1) extra space on the path that does not fall back to sorting.
+  #
+  # Each input runs twice from one call site, and the second run is the one
+  # counted. The first run of a path fills the interpreter's method and
+  # constant caches, which are objects as well: ten or so when no test has
+  # called nth_element before this one, which is a matter of the run's seed.
   def test_nth_element_allocates_a_constant_number_of_objects
+    count = ->(values, k) { allocated_objects { Morfo.nth_element(values, k) } }
     [4_096, 8_192, 16_384].each do |n|
       values = random_input(n, 20_261_120 + n)
-      count = allocated_objects { Morfo.nth_element(values, n / 2) }
-      assert_operator count, :<=, 8, "n = #{n}"
+      count[values.dup, n / 2]
+      assert_operator count[values, n / 2], :<=, 8, "n = #{n}"
     end
   end
 
