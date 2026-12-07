@@ -84,6 +84,15 @@ class CostTest < Minitest::Test
     GC.enable
   end
 
+  # The objects the block allocates on its second run, so it must do the same
+  # on both. The first run of a path fills the interpreter's method and
+  # constant caches, which are objects as well: up to ten when no test has
+  # run that path before this one, which is a matter of the run's seed.
+  def allocated_objects_once_warm(&block)
+    allocated_objects(&block)
+    allocated_objects(&block)
+  end
+
   # --- reduce_many: O(n*k) operation calls, O(k) space, one traversal ------
 
   def test_reduce_many_calls_each_operation_once_per_element
@@ -191,7 +200,7 @@ class CostTest < Minitest::Test
     [2_000, 4_000, 8_000].each do |n|
       a = Array.new(n) { 2 * it }
       b = Array.new(n) { 2 * it + 1 }
-      count = allocated_objects { Morfo.merge(a, b) }
+      count = allocated_objects_once_warm { Morfo.merge(a, b) }
       assert_operator count, :<=, 8, "n = #{n}"
     end
   end
@@ -202,7 +211,7 @@ class CostTest < Minitest::Test
     [[0, 0], [100, 0], [0, 100], [1000, 400], [2000, 800]].each do |n, m|
       a = Array.new(n, 1)
       b = Array.new(m, 2)
-      count = allocated_objects { Morfo.zip_longest(a, b, 0) }
+      count = allocated_objects_once_warm { Morfo.zip_longest(a, b, 0) }
       longest = [n, m].max
       assert_operator count, :>=, longest, "n = #{n}, m = #{m}"
       assert_operator count, :<=, longest + 8, "n = #{n}, m = #{m}"
@@ -364,9 +373,8 @@ class CostTest < Minitest::Test
   # A loop over the bits would allocate at each step; the one expression
   # allocates its handful, whatever the size of the integer.
   def test_trailing_zeros_allocates_a_constant_number_of_objects_at_any_size
-    Morfo.trailing_zeros(2**64) # the first call fills the method caches
     counts = [2**64, 2**1_000, 2**100_000, 3 * 2**100_000].map do |n|
-      allocated_objects { Morfo.trailing_zeros(n) }
+      allocated_objects_once_warm { Morfo.trailing_zeros(n) }
     end
     assert_operator counts.max, :<=, 8, counts.inspect
   end
