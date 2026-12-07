@@ -303,18 +303,40 @@ class CostTest < Minitest::Test
     assert_equal depth_at[1_000], depth_at[64_000]
   end
 
-  # O(1) extra space on the path that does not fall back to sorting.
+  # The sorts the block asks an Array for, by name.
+  def sorts_called
+    names = []
+    trace = TracePoint.new(:c_call) { |tp| names << tp.method_id if %i[sort sort!].include?(tp.method_id) }
+    trace.enable { yield }
+    names
+  end
+
+  # O(1) extra space on the path that does not fall back to sorting. Elements
+  # that are neither numbers nor strings are on it from end to end: no length
+  # of them is short enough to sort, and these inputs stop before the depth
+  # runs out. Integers are on it down to a range under nth_sort_below, whose
+  # one sort is a handful of objects whatever the size; an array that starts
+  # under that length is sorted whole and selects nothing.
   #
-  # Each input runs twice from one call site, and the second run is the one
-  # counted. The first run of a path fills the interpreter's method and
-  # constant caches, which are objects as well: ten or so when no test has
-  # called nth_element before this one, which is a matter of the run's seed.
+  # Each input runs twice from one call site. The first run tells which sorts
+  # its path asks for, and fills the interpreter's method and constant caches,
+  # which are objects as well: ten or so when no test has called nth_element
+  # before this one, which is a matter of the run's seed. The second run is
+  # the one counted.
   def test_nth_element_allocates_a_constant_number_of_objects
+    comparable = Struct.new(:value) do
+      def <=>(other) = value <=> other.value
+    end
     count = ->(values, k) { allocated_objects { Morfo.nth_element(values, k) } }
-    [4_096, 8_192, 16_384].each do |n|
-      values = random_input(n, 20_261_120 + n)
-      count[values.dup, n / 2]
-      assert_operator count[values, n / 2], :<=, 8, "n = #{n}"
+    [
+      ["objects", [4_096, 8_192, 16_384], ->(v) { comparable.new(v) }, []],
+      ["Integer", [32_768, 65_536, 131_072], ->(v) { v }, [:sort]]
+    ].each do |name, sizes, make, sorts|
+      sizes.each do |n|
+        values = random_input(n, 20_261_120 + n).map(&make)
+        assert_equal sorts, sorts_called { count[values.dup, n / 2] }, "#{name}, n = #{n}"
+        assert_operator count[values, n / 2], :<=, 8, "#{name}, n = #{n}"
+      end
     end
   end
 
