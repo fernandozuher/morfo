@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    xUnit v3 builds a test project as a program of its own, so running it is the
+    whole runner and no adapter package is needed.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <!-- Tests document nothing: CS1591 under -warnaserror would fail every public test method. -->
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- Anything that needs real time: dotnet run -\-project Morfo.Tests -p:MorfoLocal=true -->
+  <ItemGroup Condition="'$(MorfoLocal)' != 'true'">
+    <Compile Remove="Local\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Morfo.Collections\Morfo.Collections.csproj" />
+    <ProjectReference Include="..\Morfo.Combinatorics\Morfo.Combinatorics.csproj" />
+    <ProjectReference Include="..\Morfo.IO\Morfo.IO.csproj" />
+    <ProjectReference Include="..\Morfo.Math\Morfo.Math.csproj" />
+    <ProjectReference Include="..\Morfo.Nullish\Morfo.Nullish.csproj" />
+    <ProjectReference Include="..\Morfo.Search\Morfo.Search.csproj" />
+    <ProjectReference Include="..\Morfo.Strings\Morfo.Strings.csproj" />
+    <!-- Built first and launched by the Reader and Writer tests; nothing here links against it. -->
+    <ProjectReference Include="..\Morfo.Tests.Child\Morfo.Tests.Child.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+  </ItemGroup>
+
+</Project>

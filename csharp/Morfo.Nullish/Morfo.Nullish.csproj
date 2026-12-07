@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Morfo.Nullish</PackageId>
+    <Description>Null-coalescing (OrIfNull) and falsy-aware coalescing (Or) over a variadic argument list.</Description>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Morfo.IO</PackageId>
+    <Description>Ergonomic competitive-programming stdin reading: Read, ReadLn, SkipInput, Print, Println.</Description>
+  </PropertyGroup>
+
+</Project>

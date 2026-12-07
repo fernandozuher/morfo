@@ -1,0 +1,18 @@
+[package]
+name = "morfo"
+version = "0.1.0"
+edition = "2024"
+# The edition itself is the floor: edition 2024 needs 1.85. Nothing here uses a
+# newer API, so cargo can report a too-old toolchain instead of failing in rustc.
+rust-version = "1.85"
+license = "MIT"
+description = "Ergonomic competitive-programming input reading, plus the gcd/lcm/counter helpers std leaves out"
+readme = "README.md"
+repository = "https://github.com/fernandozuher/morfo"
+homepage = "https://github.com/fernandozuher/morfo"
+keywords = ["competitive-programming", "stdin", "input", "hackerrank", "gcd"]
+categories = ["command-line-interface", "parsing"]
+exclude = ["target", "examples", "tests"]
+
+[dependencies]
+text_io = "0.1"

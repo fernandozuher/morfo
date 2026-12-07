@@ -1,0 +1,58 @@
+{
+  "name": "morfo",
+  "version": "0.1.0",
+  "description": "Ergonomic competitive-programming input reading, plus the collections, search, combinatorics, strings, math and nullish helpers TypeScript leaves out",
+  "keywords": [
+    "competitive-programming",
+    "stdin",
+    "input",
+    "hackerrank",
+    "gcd",
+    "lcm",
+    "counter"
+  ],
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist/src",
+    "!dist/src/*.test.*",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "author": "Fernando Cavalcante",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fernandozuher/morfo.git",
+    "directory": "typescript"
+  },
+  "bugs": {
+    "url": "https://github.com/fernandozuher/morfo/issues"
+  },
+  "homepage": "https://github.com/fernandozuher/morfo/tree/main/typescript#readme",
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "tsc",
+    "test": "tsc --noEmit && node --test src/*.test.ts 'tests/**/*.test.ts'",
+    "test:unit": "node --test src/*.test.ts 'tests/**/*.test.ts'",
+    "format": "prettier --write .",
+    "example:basic": "tsx examples/basic.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "prettier": "^3.9.6",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,38 @@
+[project]
+name = "morfo"
+version = "0.1.0"
+description = "Ergonomic competitive-programming input reading, plus the helpers Python leaves out"
+readme = "README.md"
+# 3.12, not 3.9: morfo/reduce_many.py uses PEP 695 generic syntax
+# (`def reduce_many[T, A, B](...)`), which is a SyntaxError before 3.12, and
+# morfo/__init__.py imports it unconditionally. Declaring 3.9 let pip install
+# a package that could not be imported at all.
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Fernando Cavalcante" }]
+keywords = ["competitive-programming", "stdin", "input", "hackerrank"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/fernandozuher/morfo"
+Repository = "https://github.com/fernandozuher/morfo"
+Issues = "https://github.com/fernandozuher/morfo/issues"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+# Named explicitly rather than left to flat-layout autodiscovery, which also
+# picks up main.py — a scratch entry point that is not part of the package.
+[tool.setuptools]
+packages = ["morfo"]

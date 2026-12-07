@@ -1,0 +1,630 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# One job per port, all independent, so a break in one is visible on its own
+# rather than hidden behind the first failure.
+#
+# Where a port's manifest promises a floor below the release the port is
+# written against, the job runs on both: the floor, so the promise is kept,
+# and the current release, which is what the code is read and changed on.
+# Go (go.mod says 1.27), Node (engines says 26) and Ruby (the gemspec says
+# 4.0) have one and the same.
+#
+# These jobs cannot run tests/run_tests.py — that drives solutions from a
+# separate repository. Each job builds its port, runs its tests, and finishes
+# with a smoke test through stdin. Locally, tests/run_all.py runs all ten.
+
+env:
+  # plus-minus: 3 positive, 2 negative, 1 zero, of 6.
+  SMOKE_INPUT: "6\n-4 3 -9 0 4 1\n"
+  SMOKE_EXPECTED: "0.500000\n0.333333\n0.166667"
+
+jobs:
+  c:
+    name: C (${{ matrix.compiler }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # gcc-14 is the floor: <stdckdint.h> (used by morfo_lcm) is C23 and
+        # arrived in GCC 14. GCC 16 is the release the port is written
+        # against; Ubuntu 26.04's gcc-16 is a snapshot from before 16.1, the
+        # newest its archive has. The runner's own gcc is 15, between the two.
+        compiler: [gcc-14, gcc-16]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ${{ matrix.compiler }} ninja-build
+
+      # The warnings are PRIVATE on the library target, so a fresh build log
+      # is where a new one shows up. `shell: bash` for pipefail, without which
+      # a cmake failure would be masked by tee succeeding.
+      - name: Build, failing on any compiler warning
+        run: |
+          cmake --preset gcc -DCMAKE_C_COMPILER=${{ matrix.compiler }}
+          cmake --build --preset gcc 2>&1 | tee build.log
+          ! grep -q "warning:" build.log
+        shell: bash
+        working-directory: c
+
+      - name: Test
+        run: ctest --test-dir build/gcc --output-on-failure --timeout 120
+        working-directory: c
+
+      - name: I/O fixtures
+        run: MORFO_IO_BUILD=build/gcc python3 ../tests/run_io.py c
+        working-directory: c
+
+      - name: Smoke test
+        run: |
+          printf "$SMOKE_INPUT" | ./build/gcc/MorfoClient/MorfoClient > out.txt
+          printf "$SMOKE_EXPECTED\n" | diff - out.txt
+        working-directory: c
+
+      # ASan and UBSan are what catch this port's two exposed bug classes: an
+      # out-of-bounds write from a bad element count, and signed overflow in
+      # the math folds.
+      - name: Build and run under ASan/UBSan
+        run: |
+          cmake --preset asan -DCMAKE_C_COMPILER=${{ matrix.compiler }}
+          cmake --build --preset asan
+          ctest --test-dir build/asan --output-on-failure --timeout 120
+          printf "$SMOKE_INPUT" | ./build/asan/MorfoClient/MorfoClient
+        working-directory: c
+
+  cpp:
+    name: C++ (Clang ${{ matrix.llvm }})
+    runs-on: ubuntu-latest
+    # A bare 26.04 rather than the runner image, so that the only Clang and
+    # libc++ in it are the ones installed below.
+    container: ubuntu:26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # Named modules with `import std;` need Clang 22 and libc++ 22, the
+        # floor BUILDING.md gives, which Ubuntu 26.04 carries in its own
+        # archive. 23 is the current release, from apt.llvm.org.
+        llvm: [22, 23]
+    steps:
+      # git first: actions/checkout needs it, and the base image has none.
+      - name: Install toolchain
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            git ca-certificates gpg wget ninja-build python3
+          if [ "${{ matrix.llvm }}" != 22 ]; then
+            wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key \
+              | gpg --dearmor -o /usr/share/keyrings/apt-llvm-org.gpg
+            echo "deb [signed-by=/usr/share/keyrings/apt-llvm-org.gpg] http://apt.llvm.org/resolute/ llvm-toolchain-resolute-${{ matrix.llvm }} main" \
+              > /etc/apt/sources.list.d/apt-llvm-org.list
+            apt-get update
+          fi
+          apt-get install -y --no-install-recommends \
+            clang-${{ matrix.llvm }} libc++-${{ matrix.llvm }}-dev libc++abi-${{ matrix.llvm }}-dev
+
+      # CMake 4.4 specifically: cplusplus/cmake/ImportStd.cmake carries the
+      # experimental `import std;` gate UUID, which is version-specific, and
+      # 26.04's own archive stops at 4.2.
+      - name: Install CMake 4.4
+        run: |
+          wget -qO- https://apt.kitware.com/keys/kitware-archive-latest.asc \
+            | gpg --dearmor -o /usr/share/keyrings/kitware-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/kitware-archive-keyring.gpg] https://apt.kitware.com/ubuntu/ resolute main" \
+            > /etc/apt/sources.list.d/kitware.list
+          apt-get update
+          apt-get install -y --no-install-recommends 'cmake=4.4.*'
+          cmake --version
+
+      - uses: actions/checkout@v7
+
+      # The preset names `clang` and `clang++`; Ubuntu's packages are
+      # versioned, so the job says which.
+      - name: Build
+        run: |
+          cmake --preset clang \
+            -DCMAKE_C_COMPILER=clang-${{ matrix.llvm }} \
+            -DCMAKE_CXX_COMPILER=clang++-${{ matrix.llvm }}
+          cmake --build --preset clang
+        working-directory: cplusplus
+
+      - name: Test
+        run: ctest --test-dir build/clang --output-on-failure --timeout 120
+        working-directory: cplusplus
+
+      - name: I/O fixtures
+        run: MORFO_IO_BUILD=build/clang python3 ../tests/run_io.py cpp
+        working-directory: cplusplus
+
+      - name: Smoke test
+        run: |
+          printf "$SMOKE_INPUT" | ./build/clang/MorfoClient/MorfoClient > out.txt
+          printf "$SMOKE_EXPECTED\n" | diff - out.txt
+        working-directory: cplusplus
+
+  csharp:
+    name: C# (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # net10.0 is the target framework and the current LTS: the floor.
+          - name: SDK 10
+            sdk: "10.0.x"
+          # The newest SDK builds the same net10.0 target, with the language
+          # version `LangVersion latest` means there. With both installed the
+          # CLI picks the newer SDK, and the 10 runtime runs what it built.
+          - name: SDK 11
+            sdk: |
+              10.0.x
+              11.0.x
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: ${{ matrix.sdk }}
+
+      # -warnaserror: GenerateDocumentationFile is on, so a new public member
+      # without an XML doc comment fails here rather than shipping undocumented.
+      - name: Build
+        run: dotnet build Morfo.sln --nologo -warnaserror
+        working-directory: csharp
+
+      # Whitespace only (indentation, line ends, the final newline), by
+      # csharp/.editorconfig: the part of the SDK's formatter that answers
+      # the same from one SDK to the next.
+      - name: Check formatting
+        run: dotnet format whitespace Morfo.sln --verify-no-changes --no-restore
+        working-directory: csharp
+
+      - name: Test
+        run: dotnet run --project Morfo.Tests
+        working-directory: csharp
+
+      - name: I/O fixtures
+        run: python3 ../tests/run_io.py csharp
+        working-directory: csharp
+
+      - name: Pack
+        run: dotnet pack Morfo.sln --nologo -o /tmp/nupkg
+        working-directory: csharp
+
+      - name: Smoke test
+        run: |
+          printf "$SMOKE_INPUT" | dotnet run --project MorfoClient > out.txt
+          printf "$SMOKE_EXPECTED\n" | diff - out.txt
+        working-directory: csharp
+
+  java:
+    name: Java (JDK ${{ matrix.java }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 25 is what `--release 25` promises, the last LTS; 27 is the current
+        # JDK, which compiles to the same release.
+        java: ["25", "27"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      # The wrapper alone, without gradle/actions/setup-gradle: that action
+      # adds init scripts written in Groovy, and Gradle 9.7.1 cannot compile
+      # a Groovy script on JDK 27 ("Unsupported class file major version 71").
+      #
+      # :lib:build covers compile, the tests, javadoc and the sources/javadoc
+      # jars the publication needs — javadoc is what caught @example not being
+      # a tag.
+      - name: Build and test
+        run: ./gradlew :lib:build --no-daemon
+        working-directory: java
+
+      # A preview-enabled class file refuses to load on any JDK but the one
+      # that built it, which would make a published jar unusable. Byte 4-7 of
+      # a class file are minor then major version; preview sets minor to 65535.
+      - name: I/O fixtures
+        run: python3 ../tests/run_io.py java
+        working-directory: java
+
+      - name: Assert the jar carries no preview marker
+        run: |
+          jar=$(find lib/build/libs -name '*.jar' ! -name '*sources*' ! -name '*javadoc*' | head -1)
+          # Whichever class comes first: a class named here was renamed once, and
+          # the step then failed on the missing file rather than on a marker.
+          class=$(unzip -Z1 "$jar" '*.class' | sed -n 1p)
+          unzip -p "$jar" "$class" > /tmp/probe.class
+          minor=$(od -An -tu1 -j4 -N2 /tmp/probe.class | awk '{print $1*256+$2}')
+          echo "class file minor version: $minor"
+          test "$minor" -eq 0
+        working-directory: java
+
+      - name: Publish to the local repository
+        run: ./gradlew :lib:publishToMavenLocal --no-daemon
+        working-directory: java
+
+  # go.mod's go line. What a consumer on that release compiles is the library,
+  # and vet type-checks the tests against it too: a name the standard library
+  # got later is an error there.
+  go-floor:
+    name: Go (1.23, the floor)
+    runs-on: ubuntu-latest
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.23"
+          cache: false
+
+      - name: Build
+        run: go build ./...
+        working-directory: go
+
+      - name: Vet
+        run: go vet ./...
+        working-directory: go
+
+  go:
+    name: Go
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.27"
+          # No dependencies, so no go.sum and nothing worth caching.
+          cache: false
+
+      - name: Build
+        run: go build ./...
+        working-directory: go
+
+      - name: Vet
+        run: go vet ./...
+        working-directory: go
+
+      - name: Test
+        run: go test ./...
+        working-directory: go
+
+      - name: I/O fixtures
+        run: go build -o .iodriver ./internal/iodriver && python3 ../tests/run_io.py go
+        working-directory: go
+
+      - name: Check formatting
+        run: |
+          unformatted=$(gofmt -l .)
+          test -z "$unformatted" || { echo "gofmt would change: $unformatted"; exit 1; }
+        working-directory: go
+
+      - name: Smoke test
+        run: |
+          printf "$SMOKE_INPUT" | go run ./examples > out.txt
+          printf "$SMOKE_EXPECTED\n" | diff - out.txt
+        working-directory: go
+
+  rust:
+    name: Rust
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+
+      - name: Build
+        run: cargo build --all-targets
+        working-directory: rust
+
+      - name: Test
+        run: cargo test
+        working-directory: rust
+
+      - name: I/O fixtures
+        run: cargo build --quiet --example iodriver && python3 ../tests/run_io.py rust
+        working-directory: rust
+
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+        working-directory: rust
+
+      - name: Check formatting
+        run: cargo fmt --check
+        working-directory: rust
+
+      # A doc comment that does not render is a warning rustdoc gives and
+      # nothing else reads.
+      - name: Docs
+        run: cargo doc --no-deps
+        working-directory: rust
+        env:
+          RUSTDOCFLAGS: -D warnings
+
+      # mini-max-sum, not plus-minus: this is the example that port ships.
+      - name: Smoke test
+        run: |
+          printf '1 2 3 4 5\n' | cargo run --quiet --example basic > out.txt
+          test "$(cat out.txt)" = "10 14"
+        working-directory: rust
+
+      - name: Package
+        run: cargo package --allow-dirty
+        working-directory: rust
+
+  # Cargo.toml's rust-version. What a consumer on that toolchain compiles is
+  # the library, so that is what is built: the tests may use what came later.
+  rust-floor:
+    name: Rust (1.85, the floor)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.85.0
+
+      - name: Build the library
+        run: cargo build
+        working-directory: rust
+
+  javascript:
+    name: JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: javascript/package-lock.json
+
+      - run: npm ci
+        working-directory: javascript
+
+      - name: Test
+        run: npm test
+        working-directory: javascript
+
+      - name: I/O fixtures
+        run: python3 ../tests/run_io.py javascript
+        working-directory: javascript
+
+      - name: Check formatting
+        run: npx prettier --check .
+        working-directory: javascript
+
+      - name: Smoke test
+        run: |
+          printf "$SMOKE_INPUT" | node examples/basic.js > out.txt
+          printf "$SMOKE_EXPECTED\n" | diff - out.txt
+        working-directory: javascript
+
+      # Catches a stray file entering the tarball, and a `files` entry that
+      # stops matching after a rename.
+      - name: Pack
+        run: npm pack --dry-run
+        working-directory: javascript
+
+  typescript:
+    name: TypeScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: typescript/package-lock.json
+
+      - run: npm ci
+        working-directory: typescript
+
+      # npm test type-checks first, so a broken type fails here.
+      - name: Typecheck and test
+        run: npm test
+        working-directory: typescript
+
+      - name: I/O fixtures
+        run: python3 ../tests/run_io.py typescript
+        working-directory: typescript
+
+      - name: Build
+        run: npm run build
+        working-directory: typescript
+
+      - name: Check formatting
+        run: npx prettier --check .
+        working-directory: typescript
+
+      - name: Smoke test
+        run: |
+          printf "$SMOKE_INPUT" | npx tsx examples/basic.ts > out.txt
+          printf "$SMOKE_EXPECTED\n" | diff - out.txt
+        working-directory: typescript
+
+      # main/types point into dist/, so this also proves the build ran.
+      - name: Pack
+        run: npm pack --dry-run
+        working-directory: typescript
+
+  python:
+    name: Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # requires-python's floor, on the image whose own Python it is.
+          - python: "3.12"
+            os: ubuntu-24.04
+          # The current release.
+          - python: "3.15"
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Test
+        run: python -m unittest discover -s tests
+        working-directory: python
+
+      - name: I/O fixtures
+        run: python ../tests/run_io.py python
+        working-directory: python
+
+      - name: Build the wheel
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --wheel --outdir /tmp/wheel
+        working-directory: python
+
+      # Installs the built wheel rather than the source tree, so a packaging
+      # mistake — a module left out of `packages`, a missing dependency —
+      # fails here instead of at a user's `pip install`.
+      - name: Install and smoke test
+        run: |
+          python -m pip install /tmp/wheel/*.whl
+          cd "$(mktemp -d)"
+          printf '3\n1 2 3\n' | python -c "
+          import morfo
+          n = morfo.read(int)
+          arr = morfo.readln(int, list)
+          assert n == 3 and arr == [1, 2, 3], (n, arr)
+          try:
+              morfo.read(int)
+          except EOFError:
+              pass
+          else:
+              raise AssertionError('reading past EOF should raise EOFError')
+          # PEP 561: the wheel carries the marker that 'Typing :: Typed' promises.
+          import importlib.resources
+          assert importlib.resources.files(morfo).joinpath('py.typed').is_file()
+          print('ok')
+          "
+
+  ruby:
+    name: Ruby
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+
+      - name: Test
+        run: ruby -Ilib -Itest -e 'Dir.glob("test/**/*_test.rb").sort.each { |f| require File.expand_path(f) }'
+        working-directory: ruby
+
+      - name: I/O fixtures
+        run: python3 ../tests/run_io.py ruby
+        working-directory: ruby
+
+      - name: Build the gem
+        run: gem build morfo.gemspec
+        working-directory: ruby
+
+      - name: Smoke test
+        run: |
+          printf '3\n1 2 3\n' | ruby -Ilib -e '
+            require "morfo"
+            n = Morfo.read(&:to_i)
+            arr = Morfo.readln(&:to_i)
+            raise "got #{n.inspect}, #{arr.inspect}" unless n == 3 && arr == [1, 2, 3]
+            begin
+              Morfo.read(&:to_i)
+              raise "reading past EOF should raise EOFError"
+            rescue EOFError
+            end
+            puts "ok"
+          '
+        working-directory: ruby
+
+      - name: Smoke test the built gem
+        run: |
+          gem install ./morfo-*.gem
+          cd "$(mktemp -d)"
+          printf '1 2 3\n' | ruby -e 'require "morfo"; p Morfo.readln(&:to_i)'
+        working-directory: ruby
+
+  docs:
+    name: Docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+
+      # A Concern row added to docs/modules/*.md without a test fails here.
+      - name: Every Concern row tied to a test
+        run: python3 tests/shared/concerns.py
+
+      # A rename leaves the old name in a comment or a README, where no
+      # compiler looks. Scoped per port: read_ln is Rust's own name.
+      - name: No retired name is back
+        run: python3 tests/retired_names.py
+
+      # Relative links between the READMEs and docs/ are the ones that rot
+      # when a file moves. Code spans are stripped first: Go generics
+      # (`Sum[T Number](vs []T)`) otherwise read as markdown links.
+      - name: Check relative links resolve
+        run: |
+          python - <<'EOF'
+          import pathlib, re, subprocess, sys
+
+          files = subprocess.run(
+              ["git", "ls-files", "*.md"], capture_output=True, text=True, check=True
+          ).stdout.split()
+
+          broken = []
+          for name in files:
+              path = pathlib.Path(name)
+              text = path.read_text()
+              text = re.sub(r"```.*?```", "", text, flags=re.S)
+              text = re.sub(r"`[^`\n]*`", "", text)
+              for match in re.finditer(r"\[[^\]]*\]\((?!https?:|mailto:)([^)#]+?)(#[^)]*)?\)", text):
+                  target = (path.parent / match.group(1)).resolve()
+                  if not target.exists():
+                      broken.append(f"{name} -> {match.group(1)}")
+
+          print("\n".join(broken) or "all relative links resolve")
+          sys.exit(1 if broken else 0)
+          EOF
+
+  # main takes a pull request's commits as their author made them (the merge
+  # is a rebase), so the address checked here is the one that lands.
+  commits:
+    name: Commits
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Every commit carries its author's own e-mail
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python3 tests/commit_emails.py "$BASE" "$HEAD"

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Morfo.Combinatorics</PackageId>
+    <Description>Combinations, Permutations, NextPermutation and PrevPermutation — arrangements the BCL ships none of.</Description>
+  </PropertyGroup>
+
+</Project>

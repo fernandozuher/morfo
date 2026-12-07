@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2025",
+    "lib": ["ES2025"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    // Import siblings as "./foo.ts" so `node file.ts` resolves them directly
+    // (type stripping does not rewrite ".js" -> ".ts"); tsc rewrites the
+    // specifiers back to ".js" when emitting to dist.
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    // Reject syntax Node's type stripping cannot erase (enum, namespace, ...)
+    "erasableSyntaxOnly": true,
+    "types": ["node"],
+    "rootDir": ".",
+    "outDir": "dist",
+    "strict": true,
+    "declaration": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src", "examples", "tests"]
+}

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Morfo.Math</PackageId>
+    <Description>Gcd and Lcm over a sequence, which the BCL ships only on BigInteger.</Description>
+  </PropertyGroup>
+
+</Project>

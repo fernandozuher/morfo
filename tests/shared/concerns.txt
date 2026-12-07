@@ -1,0 +1,1141 @@
+# One line per Concern row of docs/modules/*.md that is tied outside the shared table:
+#   file | section | concern | the test that covers it, or "untestable: why"
+# Run tests/shared/concerns.py to see what is still untied.
+collections.md | count and count_if | input | c/tests/test_arms_collections.c
+collections.md | count and count_if | C's type arms | c/tests/test_arms_collections.c
+collections.md | reduce_many | argument shape | c/tests/test_arms_collections.c
+collections.md | reduce_many | input | c/tests/test_arms_collections.c
+collections.md | reduce_many | accumulator types | c/tests/test_arms_collections.c
+collections.md | reduce_many | arity | c/tests/test_arms_collections.c
+collections.md | reduce_many | cost | c/tests/test_cost.c
+collections.md | at | write access | c/tests/test_arms_collections.c
+collections.md | at | input | c/tests/test_arms_collections.c
+collections.md | is_sorted | NaN | c/tests/test_boundaries.c
+collections.md | is_sorted | cost | c/tests/test_cost.c
+collections.md | transform | result type | c/tests/test_arms_collections.c
+collections.md | transform | order | c/tests/test_arms_collections.c
+collections.md | transform | cost | c/tests/test_cost.c
+collections.md | partition | passes | c/tests/test_cost.c
+collections.md | partition | C's shape | c/tests/test_arms_collections.c
+collections.md | partition | cost | c/tests/test_cost.c
+collections.md | take_while and drop_while | C's shape | c/tests/test_arms_collections.c
+collections.md | take_while and drop_while | cost | c/tests/test_cost.c
+collections.md | rotate | space | c/tests/test_cost.c
+collections.md | rotate | cost | c/tests/local/growth.c
+collections.md | unique, with a key | key equality | c/tests/test_boundaries.c
+collections.md | unique, with a key | in place | c/tests/test_arms_collections.c
+collections.md | unique, with a key | cost | c/tests/test_cost.c
+collections.md | shuffle and sample | randomness | c/tests/test_random_uniform.c
+collections.md | shuffle and sample | sample and the input | c/tests/test_arms_collections.c
+collections.md | shuffle and sample | the sample's own order | c/tests/test_random_uniform.c
+collections.md | shuffle and sample | cost | c/tests/test_random_scripted.c
+collections.md | distinct | sameness | c/tests/test_boundaries.c
+collections.md | distinct | the input | c/tests/test_arms_collections.c
+collections.md | distinct | cost | c/tests/test_cost.c
+collections.md | nth_element | the two sides | c/tests/test_arms_collections.c
+collections.md | nth_element | stability | untestable: the row promises no stability, and which of two equal ints moved cannot be observed
+collections.md | nth_element | NaN | c/tests/test_boundaries.c
+collections.md | nth_element | algorithm | c/tests/local/growth.c
+collections.md | nth_element | cost | c/tests/local/growth.c
+collections.md | merge | precondition | c/tests/test_boundaries.c
+collections.md | merge | ordering | c/tests/test_boundaries.c
+collections.md | merge | cost | c/tests/local/growth.c
+collections.md | smallest and largest | ties | untestable: which equal element is kept is unspecified, and is invisible except 0.0 against -0.0
+collections.md | smallest and largest | the input | c/tests/test_arms_collections.c
+collections.md | smallest and largest | algorithm | c/tests/test_cost.c
+collections.md | smallest and largest | cost | c/tests/local/growth.c
+collections.md | chunk_by | the predicate | c/tests/test_arms_collections.c
+collections.md | chunk_by | predicate calls | c/tests/test_cost.c
+collections.md | chunk_by | cost | c/tests/test_cost.c
+collections.md | choice | randomness | c/tests/test_random_uniform.c
+collections.md | choice | cost | c/tests/test_random_scripted.c
+combinatorics.md | next_permutation and prev_permutation | cost | c/tests/local/growth.c
+io-input.md | Signature parity | scalar read | c/tests/test_io_arms.c
+io-input.md | Signature parity | several scalars, one call | c/tests/test_io_arms.c
+io-input.md | Signature parity | read n values | c/tests/test_io_arms.c
+io-input.md | Signature parity | read one line, split | c/tests/test_io_arms.c
+io-input.md | Signature parity | skip | c/tests/test_io_arms.c
+math.md | sum | call | c/tests/test_arms_math.c
+math.md | sum | dispatch | c/tests/test_arms_math.c
+math.md | sum | result type | c/tests/test_arms_math.c
+math.md | sum | float (Go's float32, C++'s and Java's float) | c/tests/test_sum_exact.c
+math.md | sum | cost | untestable: the row is a timing comparison against a plain loop, kept out of ctest
+math.md | max and min | result type | c/tests/test_arms_math.c
+math.md | max and min | cost | c/tests/local/growth.c
+math.md | max and min | extra space | c/tests/test_cost.c
+math.md | max and min | ties | c/tests/test_boundaries.c
+math.md | gcd and lcm | result type | c/tests/test_boundaries.c
+math.md | sign | branches | untestable: whether a compiled function branches is not observable from a test
+math.md | sign | cost | untestable: two comparisons is the implementation's shape, with no call or allocation to count
+math.md | saturating_add and saturating_sub | how overflow is detected | c/tests/test_boundaries.c
+math.md | saturating_add and saturating_sub | undefined behaviour | c/tests/test_boundaries.c
+math.md | saturating_add and saturating_sub | unsigned | c/tests/test_boundaries.c
+math.md | saturating_add and saturating_sub | cost | untestable: one add and one comparison is the implementation's shape, with no call or allocation to count
+math.md | max_by and min_by | key vs comparator | c/tests/test_arms_math.c
+math.md | max_by and min_by | key calls | c/tests/test_cost.c
+math.md | max_by and min_by | cost | c/tests/test_cost.c
+math.md | minmax | NaN | c/tests/test_boundaries.c
+math.md | minmax | cost | c/tests/local/growth.c
+math.md | mod_pow | overflow | c/tests/test_boundaries.c
+math.md | mod_pow | precondition failures | c/tests/test_preconditions.c
+math.md | random_int | range | c/tests/test_random_uniform.c
+math.md | random_int | bias | c/tests/test_random_scripted.c
+math.md | random_int | n | c/tests/test_preconditions.c
+math.md | random_int | randomness | c/tests/test_random_uniform.c
+math.md | random_int | cost | c/tests/test_random_scripted.c
+search.md | lower_bound and upper_bound | precondition | c/tests/test_boundaries.c
+search.md | lower_bound and upper_bound | cost | c/tests/test_probes.c
+search.md | lower_bound and upper_bound | midpoint | untestable: the sum overflows only past 2^63 elements, which no array reaches; test_probes.c runs the midpoint above 2^32
+search.md | binary_search | precondition | c/tests/test_boundaries.c
+search.md | binary_search | cost | c/tests/test_probes.c
+search.md | search | cost | c/tests/local/growth.c
+search.md | mismatch | cost | c/tests/local/growth.c
+strings.md | count_substring | unit | c/tests/test_arms_strings.c
+strings.md | count_substring | cost | c/tests/local/growth.c
+strings.md | reverse | combining marks | c/tests/test_arms_strings.c
+strings.md | reverse | C's shape | c/tests/test_arms_strings.c
+strings.md | reverse | cost | c/tests/local/growth.c
+strings.md | split_n | cost | c/tests/local/growth.c
+collections.md | reduce_many | seed | cplusplus/tests/test_arms_collections.cpp
+collections.md | reduce_many | argument shape | cplusplus/tests/test_arms_collections.cpp
+collections.md | reduce_many | input | cplusplus/tests/test_arms_collections.cpp
+collections.md | reduce_many | accumulator types | cplusplus/tests/test_arms_collections.cpp
+collections.md | reduce_many | arity | cplusplus/tests/test_arms_collections.cpp
+collections.md | reduce_many | evaluation order | cplusplus/tests/test_arms_collections.cpp
+collections.md | reduce_many | cost | cplusplus/tests/test_cost.cpp
+collections.md | at | index type | cplusplus/tests/test_arms_collections.cpp
+collections.md | at | out of range | cplusplus/tests/test_arms_collections.cpp
+collections.md | at | write access | cplusplus/tests/test_arms_collections.cpp
+collections.md | at | input | cplusplus/tests/test_arms_collections.cpp
+collections.md | at | empty input | cplusplus/tests/test_arms_collections.cpp
+collections.md | distinct | which copy is kept | cplusplus/tests/test_arms_collections.cpp
+collections.md | distinct | sameness | cplusplus/tests/test_arms_collections.cpp
+collections.md | distinct | the input | cplusplus/tests/test_arms_collections.cpp
+collections.md | distinct | empty input | cplusplus/tests/test_arms_collections.cpp
+collections.md | distinct | cost | cplusplus/tests/test_cost.cpp
+collections.md | group_by | order within a group | cplusplus/tests/test_arms_collections.cpp
+collections.md | group_by | order of the groups | cplusplus/tests/test_arms_collections.cpp
+collections.md | group_by | key calls | cplusplus/tests/test_cost.cpp
+collections.md | group_by | empty input | cplusplus/tests/test_arms_collections.cpp
+collections.md | group_by | cost | cplusplus/tests/test_cost.cpp
+collections.md | zip_longest | element types | cplusplus/tests/test_arms_collections.cpp
+collections.md | zip_longest | length | cplusplus/tests/test_arms_collections.cpp
+collections.md | zip_longest | both empty | cplusplus/tests/test_arms_collections.cpp
+collections.md | zip_longest | cost | cplusplus/tests/test_cost.cpp
+combinatorics.md | combinations and permutations | r out of range | cplusplus/tests/test_arms_combinatorics.cpp
+combinatorics.md | combinations and permutations | r == 0 | cplusplus/tests/test_arms_combinatorics.cpp
+combinatorics.md | combinations and permutations | laziness | cplusplus/tests/test_huge.cpp
+combinatorics.md | combinations and permutations | buffer reuse | cplusplus/tests/test_arms_combinatorics.cpp
+combinatorics.md | combinations and permutations | duplicates | cplusplus/tests/test_arms_combinatorics.cpp
+combinatorics.md | combinations and permutations | the input | cplusplus/tests/test_arms_combinatorics.cpp
+combinatorics.md | combinations and permutations | passes | cplusplus/tests/test_arms_combinatorics.cpp
+combinatorics.md | combinations and permutations | cost | cplusplus/tests/test_cost.cpp
+io-input.md | Signature parity | scalar read | cplusplus/tests/test_io_streams.cpp
+io-input.md | Signature parity | several scalars, one call | cplusplus/tests/test_io_streams.cpp
+io-input.md | Signature parity | read n values | cplusplus/tests/test_io_streams.cpp
+io-input.md | Signature parity | read one line, split | cplusplus/tests/test_io_streams.cpp
+io-input.md | Signature parity | skip | cplusplus/tests/test_io_streams.cpp
+math.md | sum | call | cplusplus/tests/test_arms_math.cpp
+math.md | sum | dispatch | cplusplus/tests/test_arms_math.cpp
+math.md | sum | result type | cplusplus/tests/test_arms_math.cpp
+math.md | sum | empty input | cplusplus/tests/test_arms_math.cpp
+math.md | sum | integers | cplusplus/tests/test_boundaries.cpp
+math.md | sum | float (Go's float32, C++'s and Java's float) | cplusplus/tests/test_boundaries.cpp
+math.md | sum | an infinity or a NaN among the values | cplusplus/tests/test_boundaries.cpp
+math.md | sum | a total past the type's range | cplusplus/tests/test_boundaries.cpp
+math.md | sum | space | cplusplus/tests/test_cost.cpp
+math.md | sum | cost | untestable: the row is a timing comparison against a plain loop in JavaScript
+math.md | gcd and lcm | empty input | cplusplus/tests/test_arms_math.cpp
+math.md | gcd and lcm | zero elements | cplusplus/tests/test_arms_math.cpp
+math.md | gcd and lcm | sign | cplusplus/tests/test_boundaries.cpp
+math.md | gcd and lcm | result type | cplusplus/tests/test_arms_math.cpp
+math.md | gcd and lcm | overflow containment | cplusplus/tests/test_boundaries.cpp
+math.md | gcd and lcm | input | cplusplus/tests/test_lcm_early_exit.cpp
+math.md | sign | zero | cplusplus/tests/test_arms_math.cpp
+math.md | sign | floats | cplusplus/tests/test_arms_math.cpp
+math.md | sign | result type | cplusplus/tests/test_arms_math.cpp
+math.md | sign | cost | untestable: two comparisons on a built-in integer, with no call or allocation to count
+math.md | mod_pow | result | cplusplus/tests/test_arms_math.cpp
+math.md | mod_pow | mod | cplusplus/tests/test_boundaries.cpp
+math.md | mod_pow | exp | untestable: exp < 0 is a precondition whose failure is undefined in C++, so no behaviour is specified to test
+math.md | mod_pow | exp == 0 | cplusplus/tests/test_arms_math.cpp
+math.md | mod_pow | overflow | cplusplus/tests/test_boundaries.cpp
+math.md | mod_pow | precondition failures | untestable: the row states undefined behaviour for C++, which a test cannot observe
+math.md | mod_pow | cost | cplusplus/tests/local/growth.py
+sets.md | is_subset, is_superset, is_disjoint | empty first set | cplusplus/tests/test_arms_sets.cpp
+sets.md | is_subset, is_superset, is_disjoint | equal sets | cplusplus/tests/test_arms_sets.cpp
+sets.md | is_subset, is_superset, is_disjoint | direction | cplusplus/tests/test_arms_sets.cpp
+sets.md | is_subset, is_superset, is_disjoint | cost | cplusplus/tests/test_cost.cpp
+sets.md | is_subset, is_superset, is_disjoint | the size shortcut | cplusplus/tests/test_arms_sets.cpp
+sets.md | is_subset, is_superset, is_disjoint | ordering | cplusplus/tests/test_arms_sets.cpp
+strings.md | count_substring | empty sub | cplusplus/tests/test_arms_strings.cpp
+strings.md | count_substring | sub longer than s | cplusplus/tests/test_arms_strings.cpp
+strings.md | count_substring | overlap | cplusplus/tests/test_arms_strings.cpp
+strings.md | count_substring | unit | cplusplus/tests/test_arms_strings.cpp
+strings.md | count_substring | cost | cplusplus/tests/test_cost.cpp
+strings.md | reverse | unit | cplusplus/tests/test_arms_strings.cpp
+strings.md | reverse | combining marks | cplusplus/tests/test_arms_strings.cpp
+strings.md | reverse | empty input | cplusplus/tests/test_arms_strings.cpp
+strings.md | reverse | cost | cplusplus/tests/test_cost.cpp
+strings.md | split_n | n | cplusplus/tests/test_arms_strings.cpp
+strings.md | split_n | fewer separators than n - 1 | cplusplus/tests/test_arms_strings.cpp
+strings.md | split_n | empty sep | cplusplus/tests/test_arms_strings.cpp
+strings.md | split_n | empty pieces | cplusplus/tests/test_arms_strings.cpp
+strings.md | split_n | cost | cplusplus/tests/local/growth.py
+strings.md | trim, trim_start and trim_end | whitespace | cplusplus/tests/test_arms_strings.cpp
+strings.md | trim, trim_start and trim_end | all whitespace or empty | cplusplus/tests/test_arms_strings.cpp
+strings.md | trim, trim_start and trim_end | cost | cplusplus/tests/test_cost.cpp
+strings.md | replace_all and replace_first | matching | cplusplus/tests/test_arms_strings.cpp
+strings.md | replace_all and replace_first | empty old | cplusplus/tests/test_arms_strings.cpp
+strings.md | replace_all and replace_first | overlapping matches | cplusplus/tests/test_arms_strings.cpp
+strings.md | replace_all and replace_first | cost | cplusplus/tests/local/growth.py
+strings.md | repeat | n == 0 | cplusplus/tests/test_arms_strings.cpp
+strings.md | repeat | negative n | cplusplus/tests/test_arms_strings.cpp
+strings.md | repeat | cost | cplusplus/tests/test_cost.cpp
+collections.md | reduce_many | seed | java/lib/src/test/java/morfo/ReduceManyTest.java
+collections.md | reduce_many | argument shape | java/lib/src/test/java/morfo/ReduceManyTest.java
+collections.md | reduce_many | input | java/lib/src/test/java/morfo/ReduceManyTest.java
+collections.md | reduce_many | accumulator types | java/lib/src/test/java/morfo/ReduceManyTest.java
+collections.md | reduce_many | arity | java/lib/src/test/java/morfo/ReduceManyTest.java
+collections.md | reduce_many | evaluation order | java/lib/src/test/java/morfo/ReduceManyTest.java
+collections.md | reduce_many | cost | java/lib/src/test/java/morfo/CostTest.java
+collections.md | at | index type | java/lib/src/test/java/morfo/ElementsTest.java
+collections.md | at | out of range | java/lib/src/test/java/morfo/ElementsTest.java
+collections.md | at | write access | java/lib/src/test/java/morfo/ElementsTest.java
+collections.md | at | input | java/lib/src/test/java/morfo/ElementsTest.java
+collections.md | at | empty input | java/lib/src/test/java/morfo/ElementsTest.java
+collections.md | is_sorted | empty or one element | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | is_sorted | ordering | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | is_sorted | NaN | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | is_sorted | early exit | java/lib/src/test/java/morfo/CostTest.java
+collections.md | is_sorted | cost | java/lib/src/test/java/morfo/CostTest.java
+collections.md | unique, with a key | which survives | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | unique, with a key | key equality | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | unique, with a key | adjacent, not distinct | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | unique, with a key | in place | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | unique, with a key | cost | java/lib/src/test/java/morfo/CostTest.java
+collections.md | shuffle and sample | distribution | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | shuffle and sample | randomness | java/lib/src/test/java/morfo/SurfaceTest.java
+collections.md | shuffle and sample | k out of range | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | shuffle and sample | sample and the input | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | shuffle and sample | the sample's own order | untestable: the order of a Java sample is unspecified, so there is nothing to assert
+collections.md | shuffle and sample | cost | java/lib/src/test/java/morfo/CostTest.java
+collections.md | nth_element | ordering | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | nth_element | k | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | nth_element | the two sides | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | nth_element | NaN | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | nth_element | stability | untestable: the row promises no stability, which no test can confirm
+collections.md | nth_element | algorithm | java/lib/src/test/java/morfo/CostTest.java
+collections.md | nth_element | cost | java/lib/src/test/java/morfo/CostTest.java
+collections.md | merge | precondition | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | merge | ties | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | merge | ordering | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | merge | the inputs | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | merge | cost | java/lib/src/test/java/morfo/CostTest.java
+collections.md | smallest and largest | order of the result | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | smallest and largest | k | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | smallest and largest | the input | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | smallest and largest | ties | untestable: which of several equal elements at the boundary is kept is unspecified
+collections.md | smallest and largest | algorithm | java/lib/src/test/java/morfo/CostTest.java
+collections.md | smallest and largest | cost | java/lib/src/test/java/morfo/CostTest.java
+collections.md | chunk_by | the predicate | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | chunk_by | empty input | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | chunk_by | order | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | chunk_by | predicate calls | java/lib/src/test/java/morfo/CostTest.java
+collections.md | chunk_by | cost | java/lib/src/test/java/morfo/CostTest.java
+collections.md | zip_longest | element types | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | zip_longest | length | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | zip_longest | both empty | java/lib/src/test/java/morfo/SequencesTest.java
+collections.md | zip_longest | cost | java/lib/src/test/java/morfo/CostTest.java
+combinatorics.md | combinations and permutations | r out of range | java/lib/src/test/java/morfo/CombinatoricsTest.java
+combinatorics.md | combinations and permutations | r == 0 | java/lib/src/test/java/morfo/CombinatoricsTest.java
+combinatorics.md | combinations and permutations | laziness | java/lib/src/test/java/morfo/CombinatoricsTest.java
+combinatorics.md | combinations and permutations | buffer reuse | java/lib/src/test/java/morfo/CombinatoricsTest.java
+combinatorics.md | combinations and permutations | duplicates | java/lib/src/test/java/morfo/CombinatoricsTest.java
+combinatorics.md | combinations and permutations | the input | java/lib/src/test/java/morfo/CombinatoricsTest.java
+combinatorics.md | combinations and permutations | passes | java/lib/src/test/java/morfo/CombinatoricsTest.java
+combinatorics.md | combinations and permutations | cost | java/lib/src/test/java/morfo/CostTest.java
+combinatorics.md | next_permutation and prev_permutation | ordering | java/lib/src/test/java/morfo/CombinatoricsTest.java
+combinatorics.md | next_permutation and prev_permutation | empty or single element | java/lib/src/test/java/morfo/CombinatoricsTest.java
+combinatorics.md | next_permutation and prev_permutation | duplicates | java/lib/src/test/java/morfo/CombinatoricsTest.java
+combinatorics.md | next_permutation and prev_permutation | cost | java/lib/src/test/java/morfo/CostTest.java
+io-input.md | Signature parity | scalar read | java/lib/src/test/java/morfo/ReaderTest.java
+io-input.md | Signature parity | read n values | java/lib/src/test/java/morfo/ReaderTest.java
+io-input.md | Signature parity | read one line, split | java/lib/src/test/java/morfo/ReaderTest.java
+io-input.md | Signature parity | skip | java/lib/src/test/java/morfo/ReaderTest.java
+math.md | sum | call | java/lib/src/test/java/morfo/MathTest.java
+math.md | sum | dispatch | java/lib/src/test/java/morfo/MathTest.java
+math.md | sum | result type | java/lib/src/test/java/morfo/MathTest.java
+math.md | sum | empty input | java/lib/src/test/java/morfo/MathTest.java
+math.md | sum | integers | java/lib/src/test/java/morfo/MathTest.java
+math.md | sum | float (Go's float32, C++'s and Java's float) | java/lib/src/test/java/morfo/MathTest.java
+math.md | sum | an infinity or a NaN among the values | java/lib/src/test/java/morfo/MathTest.java
+math.md | sum | a total past the type's range | java/lib/src/test/java/morfo/MathTest.java
+math.md | sum | space | java/lib/src/test/java/morfo/MathTest.java
+math.md | sum | cost | untestable: the row is a timing comparison measured in JavaScript; the growth is measured in java/lib/src/test/local/Growth.java
+math.md | gcd and lcm | empty input | java/lib/src/test/java/morfo/MathTest.java
+math.md | gcd and lcm | zero elements | java/lib/src/test/java/morfo/MathTest.java
+math.md | gcd and lcm | sign | java/lib/src/test/java/morfo/MathTest.java
+math.md | gcd and lcm | result type | java/lib/src/test/java/morfo/MathTest.java
+math.md | gcd and lcm | overflow containment | java/lib/src/test/java/morfo/MathTest.java
+math.md | gcd and lcm | input | java/lib/src/test/java/morfo/MathTest.java
+math.md | saturating_add and saturating_sub | the bounds | java/lib/src/test/java/morfo/MathTest.java
+math.md | saturating_add and saturating_sub | how overflow is detected | java/lib/src/test/java/morfo/MathTest.java
+math.md | saturating_add and saturating_sub | undefined behaviour | untestable: Java defines integer overflow, so there is no undefined behaviour to observe
+math.md | saturating_add and saturating_sub | cost | untestable: one addition and one comparison on primitives; nothing can be counted
+math.md | minmax | ties | java/lib/src/test/java/morfo/MathTest.java
+math.md | minmax | empty input | java/lib/src/test/java/morfo/MathTest.java
+math.md | minmax | passes | java/lib/src/test/java/morfo/MathTest.java
+math.md | minmax | NaN | java/lib/src/test/java/morfo/MathTest.java
+math.md | minmax | cost | java/lib/src/test/java/morfo/CostTest.java
+math.md | mod_pow | result | java/lib/src/test/java/morfo/MathTest.java
+math.md | mod_pow | mod | java/lib/src/test/java/morfo/MathTest.java
+math.md | mod_pow | exp | java/lib/src/test/java/morfo/MathTest.java
+math.md | mod_pow | exp == 0 | java/lib/src/test/java/morfo/MathTest.java
+math.md | mod_pow | overflow | java/lib/src/test/java/morfo/MathTest.java
+math.md | mod_pow | precondition failures | java/lib/src/test/java/morfo/MathTest.java
+math.md | mod_pow | cost | java/lib/src/test/java/morfo/MathTest.java
+math.md | bit_width | zero | java/lib/src/test/java/morfo/MathTest.java
+math.md | bit_width | negative input | java/lib/src/test/java/morfo/MathTest.java
+math.md | bit_width | cost | untestable: one Integer.numberOfLeadingZeros call on a primitive; nothing can be counted
+search.md | lower_bound and upper_bound | precondition | java/lib/src/test/java/morfo/SearchTest.java
+search.md | lower_bound and upper_bound | empty input | java/lib/src/test/java/morfo/SearchTest.java
+search.md | lower_bound and upper_bound | value above every element | java/lib/src/test/java/morfo/SearchTest.java
+search.md | lower_bound and upper_bound | comparison | java/lib/src/test/java/morfo/SearchTest.java
+search.md | lower_bound and upper_bound | midpoint | java/lib/src/test/java/morfo/SearchTest.java
+search.md | lower_bound and upper_bound | cost | java/lib/src/test/java/morfo/CostTest.java
+sets.md | symmetric_difference | inputs | java/lib/src/test/java/morfo/NullishSetsStringsTest.java
+sets.md | symmetric_difference | empty inputs | java/lib/src/test/java/morfo/NullishSetsStringsTest.java
+sets.md | symmetric_difference | result type | java/lib/src/test/java/morfo/NullishSetsStringsTest.java
+sets.md | symmetric_difference | cost | java/lib/src/test/java/morfo/CostTest.java
+strings.md | count_substring | empty sub | java/lib/src/test/java/morfo/NullishSetsStringsTest.java
+strings.md | count_substring | sub longer than s | java/lib/src/test/java/morfo/NullishSetsStringsTest.java
+strings.md | count_substring | overlap | java/lib/src/test/java/morfo/NullishSetsStringsTest.java
+strings.md | count_substring | unit | java/lib/src/test/java/morfo/NullishSetsStringsTest.java
+strings.md | count_substring | cost | java/lib/src/test/java/morfo/CostTest.java
+strings.md | with_char_at | index | java/lib/src/test/java/morfo/NullishSetsStringsTest.java
+strings.md | with_char_at | negative index | java/lib/src/test/java/morfo/NullishSetsStringsTest.java
+strings.md | with_char_at | out of range | java/lib/src/test/java/morfo/NullishSetsStringsTest.java
+strings.md | with_char_at | c | java/lib/src/test/java/morfo/NullishSetsStringsTest.java
+strings.md | with_char_at | the original | java/lib/src/test/java/morfo/NullishSetsStringsTest.java
+strings.md | with_char_at | cost | java/lib/src/test/java/morfo/CostTest.java
+collections.md | reduce_many | seed | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | reduce_many | argument shape | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | reduce_many | input | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | reduce_many | accumulator types | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | reduce_many | arity | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | reduce_many | evaluation order | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | reduce_many | cost | csharp/Morfo.Tests/CostTests.cs
+collections.md | is_sorted | empty or one element | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | is_sorted | ordering | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | is_sorted | NaN | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | is_sorted | early exit | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | is_sorted | cost | csharp/Morfo.Tests/CostTests.cs
+collections.md | transform | result type | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | transform | order | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | transform | empty input | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | transform | return value | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | transform | cost | csharp/Morfo.Tests/CostTests.cs
+collections.md | chunk and windows | n < 1 | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | chunk and windows | n greater than the length | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | chunk and windows | empty input | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | chunk and windows | overlap | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | chunk and windows | aliasing | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | chunk and windows | cost | csharp/Morfo.Tests/CostTests.cs
+collections.md | shuffle and sample | distribution | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | shuffle and sample | randomness | csharp/Morfo.Tests/SurfaceTests.cs
+collections.md | shuffle and sample | k out of range | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | shuffle and sample | sample and the input | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | shuffle and sample | the sample's own order | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | shuffle and sample | cost | csharp/Morfo.Tests/CostTests.cs
+collections.md | merge | precondition | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | merge | ties | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | merge | ordering | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | merge | the inputs | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | merge | cost | csharp/Morfo.Tests/CostTests.cs
+collections.md | chunk_by | the predicate | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | chunk_by | predicate calls | csharp/Morfo.Tests/CostTests.cs
+collections.md | chunk_by | empty input | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | chunk_by | order | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | chunk_by | cost | csharp/Morfo.Tests/CostTests.cs
+collections.md | zip_longest | element types | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | zip_longest | length | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | zip_longest | both empty | csharp/Morfo.Tests/CollectionsTests.cs
+collections.md | zip_longest | cost | csharp/Morfo.Tests/CostTests.cs
+combinatorics.md | combinations and permutations | r out of range | csharp/Morfo.Tests/CombinatoricsTests.cs
+combinatorics.md | combinations and permutations | r == 0 | csharp/Morfo.Tests/CombinatoricsTests.cs
+combinatorics.md | combinations and permutations | laziness | csharp/Morfo.Tests/CombinatoricsTests.cs
+combinatorics.md | combinations and permutations | buffer reuse | csharp/Morfo.Tests/CombinatoricsTests.cs
+combinatorics.md | combinations and permutations | duplicates | csharp/Morfo.Tests/CombinatoricsTests.cs
+combinatorics.md | combinations and permutations | the input | csharp/Morfo.Tests/CombinatoricsTests.cs
+combinatorics.md | combinations and permutations | passes | csharp/Morfo.Tests/CombinatoricsTests.cs
+combinatorics.md | combinations and permutations | cost | csharp/Morfo.Tests/CostTests.cs
+combinatorics.md | next_permutation and prev_permutation | ordering | csharp/Morfo.Tests/CombinatoricsTests.cs
+combinatorics.md | next_permutation and prev_permutation | empty or single element | csharp/Morfo.Tests/CombinatoricsTests.cs
+combinatorics.md | next_permutation and prev_permutation | duplicates | csharp/Morfo.Tests/CombinatoricsTests.cs
+combinatorics.md | next_permutation and prev_permutation | cost | csharp/Morfo.Tests/CostTests.cs
+math.md | gcd and lcm | empty input | csharp/Morfo.Tests/MathTests.cs
+math.md | gcd and lcm | zero elements | csharp/Morfo.Tests/MathTests.cs
+math.md | gcd and lcm | sign | csharp/Morfo.Tests/MathTests.cs
+math.md | gcd and lcm | result type | csharp/Morfo.Tests/MathTests.cs
+math.md | gcd and lcm | overflow containment | csharp/Morfo.Tests/MathTests.cs
+math.md | gcd and lcm | input | csharp/Morfo.Tests/MathTests.cs
+math.md | saturating_add and saturating_sub | the bounds | csharp/Morfo.Tests/MathTests.cs
+math.md | saturating_add and saturating_sub | how overflow is detected | csharp/Morfo.Tests/MathTests.cs
+math.md | saturating_add and saturating_sub | undefined behaviour | csharp/Morfo.Tests/MathTests.cs
+math.md | minmax | ties | csharp/Morfo.Tests/MathTests.cs
+math.md | minmax | empty input | csharp/Morfo.Tests/MathTests.cs
+math.md | minmax | passes | csharp/Morfo.Tests/MathTests.cs
+math.md | minmax | NaN | csharp/Morfo.Tests/MathTests.cs
+math.md | minmax | cost | csharp/Morfo.Tests/CostTests.cs
+math.md | bit_width | zero | csharp/Morfo.Tests/MathTests.cs
+math.md | bit_width | negative input | csharp/Morfo.Tests/MathTests.cs
+search.md | lower_bound and upper_bound | precondition | csharp/Morfo.Tests/SearchTests.cs
+search.md | lower_bound and upper_bound | empty input | csharp/Morfo.Tests/SearchTests.cs
+search.md | lower_bound and upper_bound | value above every element | csharp/Morfo.Tests/SearchTests.cs
+search.md | lower_bound and upper_bound | comparison | csharp/Morfo.Tests/CostTests.cs
+search.md | lower_bound and upper_bound | cost | csharp/Morfo.Tests/CostTests.cs
+search.md | lower_bound and upper_bound | midpoint | csharp/Morfo.Tests/SearchTests.cs
+strings.md | reverse | unit | csharp/Morfo.Tests/StringsTests.cs
+strings.md | reverse | combining marks | csharp/Morfo.Tests/StringsTests.cs
+strings.md | reverse | empty input | csharp/Morfo.Tests/StringsTests.cs
+strings.md | reverse | cost | csharp/Morfo.Tests/CostTests.cs
+strings.md | with_char_at | index | csharp/Morfo.Tests/StringsTests.cs
+strings.md | with_char_at | negative index | csharp/Morfo.Tests/StringsTests.cs
+strings.md | with_char_at | out of range | csharp/Morfo.Tests/StringsTests.cs
+strings.md | with_char_at | c | csharp/Morfo.Tests/StringsTests.cs
+strings.md | with_char_at | the original | csharp/Morfo.Tests/StringsTests.cs
+strings.md | with_char_at | cost | csharp/Morfo.Tests/CostTests.cs
+strings.md | replace_all and replace_first | matching | csharp/Morfo.Tests/StringsTests.cs
+strings.md | replace_all and replace_first | empty old | csharp/Morfo.Tests/StringsTests.cs
+strings.md | replace_all and replace_first | overlapping matches | csharp/Morfo.Tests/StringsTests.cs
+strings.md | replace_all and replace_first | cost | csharp/Morfo.Tests/CostTests.cs
+strings.md | repeat | n == 0 | csharp/Morfo.Tests/StringsTests.cs
+strings.md | repeat | negative n | csharp/Morfo.Tests/StringsTests.cs
+strings.md | repeat | cost | csharp/Morfo.Tests/CostTests.cs
+io-input.md | Signature parity | scalar read | csharp/Morfo.Tests/ReaderTests.cs
+io-input.md | Signature parity | several scalars, one call | csharp/Morfo.Tests/ReaderTests.cs
+io-input.md | Signature parity | read n values | csharp/Morfo.Tests/ReaderTests.cs
+io-input.md | Signature parity | read one line, split | csharp/Morfo.Tests/ReaderTests.cs
+io-input.md | Signature parity | skip | csharp/Morfo.Tests/ReaderTests.cs
+math.md | saturating_add and saturating_sub | cost | untestable: one add and one comparison are not observable from outside; CostTests holds it to no allocation
+math.md | bit_width | cost | untestable: one leading-zero count is not observable from outside; CostTests holds it to no allocation
+collections.md | count and count_if | empty input | go/morfocollections/arms_test.go
+collections.md | count and count_if | equality | go/morfocollections/arms_test.go
+collections.md | count and count_if | extra space | go/morfocollections/cost_test.go
+collections.md | count and count_if | input | go/morfocollections/arms_test.go
+collections.md | reduce_many | seed | go/morfocollections/reduce_many_test.go
+collections.md | reduce_many | argument shape | go/morfocollections/reduce_many_test.go
+collections.md | reduce_many | input | go/morfocollections/reduce_many_test.go
+collections.md | reduce_many | accumulator types | go/morfocollections/reduce_many_test.go
+collections.md | reduce_many | arity | go/morfocollections/reduce_many_test.go
+collections.md | reduce_many | evaluation order | go/morfocollections/reduce_many_test.go
+collections.md | reduce_many | cost | go/morfocollections/cost_test.go
+collections.md | at | index type | go/morfocollections/arms_test.go
+collections.md | at | out of range | go/morfocollections/arms_test.go
+collections.md | at | write access | go/morfocollections/arms_test.go
+collections.md | at | input | untestable: At takes a slice, so a lazy source does not compile
+collections.md | at | empty input | go/morfocollections/arms_test.go
+collections.md | transform | result type | go/morfocollections/arms_test.go
+collections.md | transform | order | go/morfocollections/transform_test.go
+collections.md | transform | empty input | go/morfocollections/arms_test.go
+collections.md | transform | return value | go/morfocollections/arms_test.go
+collections.md | transform | cost | go/morfocollections/cost_test.go
+collections.md | partition | stability | go/morfocollections/arms_test.go
+collections.md | partition | empty input | go/morfocollections/arms_test.go
+collections.md | partition | passes | go/morfocollections/cost_test.go
+collections.md | partition | cost | go/morfocollections/partition_test.go
+collections.md | take_while and drop_while | the predicate | go/morfocollections/take_while_test.go
+collections.md | take_while and drop_while | empty input | go/morfocollections/take_while_test.go
+collections.md | take_while and drop_while | laziness | go/morfocollections/take_while_test.go
+collections.md | take_while and drop_while | cost | go/morfocollections/cost_test.go
+collections.md | chunk and windows | n < 1 | go/morfocollections/arms_test.go
+collections.md | chunk and windows | n greater than the length | go/morfocollections/boundaries_test.go
+collections.md | chunk and windows | empty input | go/morfocollections/windows_test.go
+collections.md | chunk and windows | overlap | go/morfocollections/arms_test.go
+collections.md | chunk and windows | aliasing | go/morfocollections/arms_test.go
+collections.md | chunk and windows | cost | go/morfocollections/cost_test.go
+collections.md | get_or | a stored falsy value | go/morfocollections/get_or_test.go
+collections.md | get_or | probes | untestable: a map's hashing cannot be counted from Go, and the source is one lookup
+collections.md | get_or | the map | go/morfocollections/get_or_test.go
+collections.md | get_or | missing key | go/morfocollections/arms_test.go
+collections.md | get_or | cost | go/morfocollections/cost_test.go
+collections.md | distinct | which copy is kept | go/morfocollections/arms_test.go
+collections.md | distinct | sameness | go/morfocollections/distinct_test.go
+collections.md | distinct | the input | go/morfocollections/arms_test.go
+collections.md | distinct | empty input | go/morfocollections/arms_test.go
+collections.md | distinct | cost | go/morfocollections/cost_test.go
+collections.md | group_by | order within a group | go/morfocollections/arms_test.go
+collections.md | group_by | order of the groups | go/morfocollections/arms_test.go
+collections.md | group_by | key calls | go/morfocollections/cost_test.go
+collections.md | group_by | empty input | go/morfocollections/arms_test.go
+collections.md | group_by | cost | go/morfocollections/cost_test.go
+collections.md | nth_element | ordering | go/morfocollections/arms_test.go
+collections.md | nth_element | k | go/morfocollections/boundaries_test.go
+collections.md | nth_element | the two sides | go/morfocollections/boundaries_test.go
+collections.md | nth_element | stability | untestable: the row promises no stability, and equal values of a built-in type cannot be told apart
+collections.md | nth_element | NaN | go/morfocollections/boundaries_test.go
+collections.md | nth_element | algorithm | go/morfocollections/boundaries_test.go
+collections.md | nth_element | cost | go/morfocollections/cost_test.go
+collections.md | merge | precondition | go/morfocollections/boundaries_test.go
+collections.md | merge | ties | go/morfocollections/merge_test.go
+collections.md | merge | ordering | go/morfocollections/boundaries_test.go
+collections.md | merge | the inputs | go/morfocollections/arms_test.go
+collections.md | merge | cost | go/morfocollections/cost_test.go
+collections.md | smallest and largest | order of the result | go/morfocollections/arms_test.go
+collections.md | smallest and largest | k | go/morfocollections/boundaries_test.go
+collections.md | smallest and largest | ties | untestable: which of several equal elements is kept is unspecified, and equal values of a built-in type cannot be told apart
+collections.md | smallest and largest | the input | go/morfocollections/arms_test.go
+collections.md | smallest and largest | algorithm | go/morfocollections/boundaries_test.go
+collections.md | smallest and largest | cost | go/morfocollections/cost_test.go
+collections.md | chunk_by | the predicate | go/morfocollections/chunk_by_test.go
+collections.md | chunk_by | predicate calls | go/morfocollections/cost_test.go
+collections.md | chunk_by | empty input | go/morfocollections/chunk_by_test.go
+collections.md | chunk_by | order | go/morfocollections/arms_test.go
+collections.md | chunk_by | cost | go/morfocollections/cost_test.go
+collections.md | zip_longest | element types | go/morfocollections/arms_test.go
+collections.md | zip_longest | length | go/morfocollections/arms_test.go
+collections.md | zip_longest | both empty | go/morfocollections/arms_test.go
+collections.md | zip_longest | cost | go/morfocollections/cost_test.go
+combinatorics.md | combinations and permutations | r out of range | go/morfocombinatorics/arms_test.go
+combinatorics.md | combinations and permutations | r == 0 | go/morfocombinatorics/arms_test.go
+combinatorics.md | combinations and permutations | laziness | go/morfocombinatorics/arms_test.go
+combinatorics.md | combinations and permutations | buffer reuse | go/morfocombinatorics/arms_test.go
+combinatorics.md | combinations and permutations | duplicates | go/morfocombinatorics/arms_test.go
+combinatorics.md | combinations and permutations | the input | untestable: Combinations and Permutations take a slice, so a linked list or a lazy source does not compile
+combinatorics.md | combinations and permutations | passes | go/morfocombinatorics/arms_test.go
+combinatorics.md | combinations and permutations | cost | go/morfocombinatorics/cost_test.go
+combinatorics.md | next_permutation and prev_permutation | ordering | go/morfocombinatorics/arms_test.go
+combinatorics.md | next_permutation and prev_permutation | empty or single element | go/morfocombinatorics/arms_test.go
+combinatorics.md | next_permutation and prev_permutation | duplicates | go/morfocombinatorics/next_permutation_test.go
+combinatorics.md | next_permutation and prev_permutation | cost | go/morfocombinatorics/cost_test.go
+io-input.md | Signature parity | scalar read | go/morfoio/process_test.go
+io-input.md | Signature parity | several scalars, one call | go/morfoio/process_test.go
+io-input.md | Signature parity | read n values | go/morfoio/process_test.go
+io-input.md | Signature parity | read one line, split | go/morfoio/process_test.go
+io-input.md | Signature parity | skip | go/morfoio/process_test.go
+math.md | sum | call | go/morfomath/arms_test.go
+math.md | sum | dispatch | go/morfomath/arms_test.go
+math.md | sum | result type | go/morfomath/arms_test.go
+math.md | sum | empty input | go/morfomath/arms_test.go
+math.md | sum | integers | go/morfomath/boundaries_test.go
+math.md | sum | float (Go's float32, C++'s and Java's float) | go/morfomath/arms_test.go
+math.md | sum | an infinity or a NaN among the values | go/morfomath/arms_test.go
+math.md | sum | a total past the type's range | go/morfomath/boundaries_test.go
+math.md | sum | space | go/morfomath/cost_test.go
+math.md | sum | cost | untestable: states a JavaScript measurement; Go's float sum is not compared with a plain loop by count
+math.md | max and min | result type | go/morfomath/arms_test.go
+math.md | max and min | empty input | go/morfomath/arms_test.go
+math.md | max and min | arity | go/morfomath/arms_test.go
+math.md | max and min | cost | go/morfomath/arms_test.go
+math.md | max and min | extra space | go/morfomath/cost_test.go
+math.md | max and min | ties | untestable: a tie shows only between the two float zeroes, where the docs disagree (go-findings.md)
+math.md | gcd and lcm | empty input | go/morfomath/arms_test.go
+math.md | gcd and lcm | zero elements | go/morfomath/arms_test.go
+math.md | gcd and lcm | sign | go/morfomath/boundaries_test.go
+math.md | gcd and lcm | result type | go/morfomath/arms_test.go
+math.md | gcd and lcm | overflow containment | go/morfomath/boundaries_test.go
+math.md | gcd and lcm | input | go/morfomath/boundaries_test.go
+math.md | sign | zero | go/morfomath/arms_test.go
+math.md | sign | floats | go/morfomath/arms_test.go
+math.md | sign | branches | untestable: whether a switch compiles to two comparisons is the compiler's
+math.md | sign | result type | go/morfomath/arms_test.go
+math.md | sign | cost | go/morfomath/cost_test.go
+math.md | saturating_add and saturating_sub | the bounds | go/morfomath/arms_test.go
+math.md | saturating_add and saturating_sub | how overflow is detected | go/morfomath/arms_test.go
+math.md | saturating_add and saturating_sub | undefined behaviour | go/morfomath/boundaries_test.go
+math.md | saturating_add and saturating_sub | unsigned | go/morfomath/boundaries_test.go
+math.md | saturating_add and saturating_sub | cost | go/morfomath/cost_test.go
+math.md | minmax | ties | go/morfomath/arms_test.go
+math.md | minmax | empty input | go/morfomath/arms_test.go
+math.md | minmax | passes | untestable: MinMax takes a slice, so a second pass over it cannot be observed
+math.md | minmax | NaN | go/morfomath/arms_test.go
+math.md | minmax | cost | go/morfomath/cost_test.go
+math.md | pow | result | go/morfomath/arms_test.go
+math.md | pow | exp | go/morfomath/arms_test.go
+math.md | pow | exp == 0 | go/morfomath/boundaries_test.go
+math.md | pow | overflow | go/morfomath/boundaries_test.go
+math.md | pow | cost | go/morfomath/boundaries_test.go
+math.md | mod_pow | result | go/morfomath/arms_test.go
+math.md | mod_pow | mod | go/morfomath/boundaries_test.go
+math.md | mod_pow | exp | go/morfomath/arms_test.go
+math.md | mod_pow | exp == 0 | go/morfomath/boundaries_test.go
+math.md | mod_pow | overflow | go/morfomath/boundaries_test.go
+math.md | mod_pow | precondition failures | go/morfomath/arms_test.go
+math.md | mod_pow | cost | go/morfomath/cost_test.go
+search.md | search | empty sub | go/morfosearch/arms_test.go
+search.md | search | sub longer than values | go/morfosearch/arms_test.go
+search.md | search | equality | go/morfosearch/arms_test.go
+search.md | search | cost | go/morfosearch/arms_test.go
+search.md | mismatch | equal sequences | go/morfosearch/arms_test.go
+search.md | mismatch | either empty | go/morfosearch/arms_test.go
+search.md | mismatch | result | go/morfosearch/arms_test.go
+search.md | mismatch | cost | go/morfosearch/arms_test.go
+sets.md | is_subset, is_superset, is_disjoint | empty first set | go/morfosets/arms_test.go
+sets.md | is_subset, is_superset, is_disjoint | equal sets | go/morfosets/arms_test.go
+sets.md | is_subset, is_superset, is_disjoint | direction | go/morfosets/arms_test.go
+sets.md | is_subset, is_superset, is_disjoint | cost | go/morfosets/arms_test.go
+sets.md | is_subset, is_superset, is_disjoint | the size shortcut | go/morfosets/arms_test.go
+sets.md | is_subset, is_superset, is_disjoint | ordering | go/morfosets/arms_test.go
+sets.md | symmetric_difference | inputs | go/morfosets/arms_test.go
+sets.md | symmetric_difference | empty inputs | go/morfosets/arms_test.go
+sets.md | symmetric_difference | result type | go/morfosets/arms_test.go
+sets.md | symmetric_difference | cost | go/morfosets/arms_test.go
+strings.md | reverse | unit | go/morfostrings/arms_test.go
+strings.md | reverse | combining marks | go/morfostrings/reverse_test.go
+strings.md | reverse | empty input | go/morfostrings/arms_test.go
+strings.md | reverse | cost | go/morfostrings/reverse_test.go
+strings.md | with_char_at | index | go/morfostrings/arms_test.go
+strings.md | with_char_at | negative index | go/morfostrings/arms_test.go
+strings.md | with_char_at | out of range | go/morfostrings/arms_test.go
+strings.md | with_char_at | c | go/morfostrings/arms_test.go
+strings.md | with_char_at | the original | go/morfostrings/arms_test.go
+strings.md | with_char_at | cost | go/morfostrings/arms_test.go
+collections.md | reduce_many | seed | rust/tests/arms_collections.rs
+collections.md | reduce_many | argument shape | rust/tests/arms_collections.rs
+collections.md | reduce_many | input | rust/tests/arms_collections.rs
+collections.md | reduce_many | accumulator types | rust/tests/arms_collections.rs
+collections.md | reduce_many | arity | rust/tests/arms_collections.rs
+collections.md | reduce_many | evaluation order | rust/tests/arms_collections.rs
+collections.md | reduce_many | cost | rust/tests/cost.rs
+collections.md | at | index type | rust/tests/arms_collections.rs
+collections.md | at | out of range | rust/tests/arms_collections.rs
+collections.md | at | write access | untestable: the signature returns &T, so a write through it does not compile; no test can run it
+collections.md | at | input | untestable: the signature takes a slice, so a lazy sequence does not compile
+collections.md | at | empty input | rust/tests/arms_collections.rs
+collections.md | get_or | a stored falsy value | rust/tests/arms_collections.rs
+collections.md | get_or | probes | rust/tests/cost.rs
+collections.md | get_or | the map | rust/tests/arms_collections.rs
+collections.md | get_or | missing key | rust/tests/arms_collections.rs
+collections.md | get_or | cost | rust/tests/cost.rs
+collections.md | distinct | which copy is kept | rust/tests/arms_collections.rs
+collections.md | distinct | sameness | rust/tests/arms_collections.rs
+collections.md | distinct | the input | rust/tests/arms_collections.rs
+collections.md | distinct | empty input | rust/tests/arms_collections.rs
+collections.md | distinct | cost | rust/tests/cost.rs
+collections.md | group_by | order within a group | rust/tests/arms_collections.rs
+collections.md | group_by | order of the groups | rust/tests/arms_collections.rs
+collections.md | group_by | key calls | rust/tests/arms_collections.rs
+collections.md | group_by | empty input | rust/tests/arms_collections.rs
+collections.md | group_by | cost | rust/tests/cost.rs
+collections.md | merge | precondition | rust/tests/arms_collections.rs
+collections.md | merge | ties | rust/tests/arms_collections.rs
+collections.md | merge | ordering | rust/tests/arms_collections.rs
+collections.md | merge | the inputs | rust/tests/arms_collections.rs
+collections.md | merge | cost | rust/tests/cost.rs
+collections.md | smallest and largest | order of the result | rust/tests/arms_collections.rs
+collections.md | smallest and largest | k | rust/tests/arms_collections.rs
+collections.md | smallest and largest | ties | untestable: the row promises no particular outcome, so none can be wrong
+collections.md | smallest and largest | the input | rust/tests/arms_collections.rs
+collections.md | smallest and largest | algorithm | rust/tests/cost.rs
+collections.md | smallest and largest | cost | rust/tests/cost.rs
+collections.md | zip_longest | element types | rust/tests/arms_collections.rs
+collections.md | zip_longest | length | rust/tests/arms_collections.rs
+collections.md | zip_longest | both empty | rust/tests/arms_collections.rs
+collections.md | zip_longest | cost | rust/tests/cost.rs
+math.md | gcd and lcm | empty input | rust/tests/arms_math.rs
+math.md | gcd and lcm | zero elements | rust/tests/arms_math.rs
+math.md | gcd and lcm | sign | rust/tests/arms_math.rs
+math.md | gcd and lcm | result type | rust/tests/arms_math.rs
+math.md | gcd and lcm | overflow containment | rust/tests/arms_math.rs
+math.md | gcd and lcm | input | rust/tests/arms_math.rs
+math.md | minmax | ties | rust/tests/arms_collections.rs
+math.md | minmax | empty input | rust/tests/arms_collections.rs
+math.md | minmax | passes | rust/tests/arms_collections.rs
+math.md | minmax | NaN | untestable: Rust takes T: Ord, and f64 is not Ord, so a NaN does not compile
+math.md | minmax | cost | rust/tests/cost.rs
+math.md | mod_pow | result | rust/tests/arms_math.rs
+math.md | mod_pow | mod | rust/tests/arms_math.rs
+math.md | mod_pow | exp | rust/tests/arms_math.rs
+math.md | mod_pow | exp == 0 | rust/tests/arms_math.rs
+math.md | mod_pow | overflow | rust/tests/arms_math.rs
+math.md | mod_pow | precondition failures | rust/tests/arms_math.rs
+math.md | mod_pow | cost | rust/tests/arms_math.rs
+combinatorics.md | combinations and permutations | r out of range | rust/tests/arms_combinatorics.rs
+combinatorics.md | combinations and permutations | r == 0 | rust/tests/arms_combinatorics.rs
+combinatorics.md | combinations and permutations | laziness | rust/tests/arms_combinatorics.rs
+combinatorics.md | combinations and permutations | buffer reuse | rust/tests/arms_combinatorics.rs
+combinatorics.md | combinations and permutations | duplicates | rust/tests/arms_combinatorics.rs
+combinatorics.md | combinations and permutations | the input | rust/tests/arms_combinatorics.rs
+combinatorics.md | combinations and permutations | passes | rust/tests/arms_combinatorics.rs
+combinatorics.md | combinations and permutations | cost | rust/tests/cost.rs
+combinatorics.md | next_permutation and prev_permutation | ordering | rust/tests/arms_combinatorics.rs
+combinatorics.md | next_permutation and prev_permutation | empty or single element | rust/tests/arms_combinatorics.rs
+combinatorics.md | next_permutation and prev_permutation | duplicates | rust/tests/arms_combinatorics.rs
+combinatorics.md | next_permutation and prev_permutation | cost | rust/tests/cost.rs
+io-input.md | Signature parity | scalar read | rust/tests/io_process.rs
+io-input.md | Signature parity | several scalars, one call | rust/tests/io_process.rs
+io-input.md | Signature parity | read n values | rust/tests/io_process.rs
+io-input.md | Signature parity | read one line, split | rust/tests/io_process.rs
+io-input.md | Signature parity | skip | rust/tests/io_process.rs
+collections.md | count and count_if | empty input | javascript/tests/collections.test.js
+collections.md | count and count_if | empty input | typescript/tests/collections.test.ts
+collections.md | count and count_if | equality | javascript/tests/collections.test.js
+collections.md | count and count_if | equality | typescript/tests/collections.test.ts
+collections.md | count and count_if | extra space | javascript/tests/cost.test.js
+collections.md | count and count_if | extra space | typescript/tests/cost.test.ts
+collections.md | count and count_if | input | javascript/tests/collections.test.js
+collections.md | count and count_if | input | typescript/tests/collections.test.ts
+collections.md | reduce_many | seed | javascript/tests/collections.test.js
+collections.md | reduce_many | seed | typescript/tests/collections.test.ts
+collections.md | reduce_many | argument shape | javascript/tests/collections.test.js
+collections.md | reduce_many | argument shape | typescript/tests/collections.test.ts
+collections.md | reduce_many | input | javascript/tests/collections.test.js
+collections.md | reduce_many | input | typescript/tests/collections.test.ts
+collections.md | reduce_many | accumulator types | javascript/tests/collections.test.js
+collections.md | reduce_many | accumulator types | typescript/tests/collections.test.ts
+collections.md | reduce_many | arity | javascript/tests/collections.test.js
+collections.md | reduce_many | arity | typescript/tests/collections.test.ts
+collections.md | reduce_many | evaluation order | javascript/tests/collections.test.js
+collections.md | reduce_many | evaluation order | typescript/tests/collections.test.ts
+collections.md | reduce_many | cost | javascript/tests/cost.test.js
+collections.md | reduce_many | cost | typescript/tests/cost.test.ts
+collections.md | is_sorted | empty or one element | javascript/tests/collections.test.js
+collections.md | is_sorted | empty or one element | typescript/tests/collections.test.ts
+collections.md | is_sorted | ordering | javascript/tests/collections.test.js
+collections.md | is_sorted | ordering | typescript/tests/collections.test.ts
+collections.md | is_sorted | NaN | javascript/tests/collections.test.js
+collections.md | is_sorted | NaN | typescript/tests/collections.test.ts
+collections.md | is_sorted | early exit | javascript/tests/collections.test.js
+collections.md | is_sorted | early exit | typescript/tests/collections.test.ts
+collections.md | is_sorted | cost | javascript/tests/cost.test.js
+collections.md | is_sorted | cost | typescript/tests/cost.test.ts
+collections.md | transform | result type | untestable: JavaScript has no element type for a function to change; TypeScript's is checked at compile time
+collections.md | transform | result type | typescript/tests/types.test.ts
+collections.md | transform | order | javascript/tests/collections.test.js
+collections.md | transform | order | typescript/tests/collections.test.ts
+collections.md | transform | empty input | javascript/tests/collections.test.js
+collections.md | transform | empty input | typescript/tests/collections.test.ts
+collections.md | transform | return value | javascript/tests/collections.test.js
+collections.md | transform | return value | typescript/tests/collections.test.ts
+collections.md | transform | cost | javascript/tests/cost.test.js
+collections.md | transform | cost | typescript/tests/cost.test.ts
+collections.md | partition | stability | javascript/tests/collections.test.js
+collections.md | partition | stability | typescript/tests/collections.test.ts
+collections.md | partition | empty input | javascript/tests/collections.test.js
+collections.md | partition | empty input | typescript/tests/collections.test.ts
+collections.md | partition | passes | javascript/tests/collections.test.js
+collections.md | partition | passes | typescript/tests/collections.test.ts
+collections.md | partition | cost | javascript/tests/cost.test.js
+collections.md | partition | cost | typescript/tests/cost.test.ts
+collections.md | take_while and drop_while | the predicate | javascript/tests/collections.test.js
+collections.md | take_while and drop_while | the predicate | typescript/tests/collections.test.ts
+collections.md | take_while and drop_while | empty input | javascript/tests/collections.test.js
+collections.md | take_while and drop_while | empty input | typescript/tests/collections.test.ts
+collections.md | take_while and drop_while | laziness | javascript/tests/collections.test.js
+collections.md | take_while and drop_while | laziness | typescript/tests/collections.test.ts
+collections.md | take_while and drop_while | cost | javascript/tests/cost.test.js
+collections.md | take_while and drop_while | cost | typescript/tests/cost.test.ts
+collections.md | rotate | direction | javascript/tests/collections.test.js
+collections.md | rotate | direction | typescript/tests/collections.test.ts
+collections.md | rotate | k out of range | javascript/tests/collections.test.js
+collections.md | rotate | k out of range | typescript/tests/collections.test.ts
+collections.md | rotate | empty input | javascript/tests/collections.test.js
+collections.md | rotate | empty input | typescript/tests/collections.test.ts
+collections.md | rotate | space | javascript/tests/cost.test.js
+collections.md | rotate | space | typescript/tests/cost.test.ts
+collections.md | rotate | cost | javascript/tests/cost.test.js
+collections.md | rotate | cost | typescript/tests/cost.test.ts
+collections.md | chunk and windows | n < 1 | javascript/tests/collections.test.js
+collections.md | chunk and windows | n < 1 | typescript/tests/collections.test.ts
+collections.md | chunk and windows | n greater than the length | javascript/tests/collections.test.js
+collections.md | chunk and windows | n greater than the length | typescript/tests/collections.test.ts
+collections.md | chunk and windows | empty input | javascript/tests/collections.test.js
+collections.md | chunk and windows | empty input | typescript/tests/collections.test.ts
+collections.md | chunk and windows | overlap | javascript/tests/collections.test.js
+collections.md | chunk and windows | overlap | typescript/tests/collections.test.ts
+collections.md | chunk and windows | aliasing | javascript/tests/collections.test.js
+collections.md | chunk and windows | aliasing | typescript/tests/collections.test.ts
+collections.md | chunk and windows | cost | javascript/tests/cost.test.js
+collections.md | chunk and windows | cost | typescript/tests/cost.test.ts
+collections.md | unique, with a key | which survives | javascript/tests/collections.test.js
+collections.md | unique, with a key | which survives | typescript/tests/collections.test.ts
+collections.md | unique, with a key | key equality | javascript/tests/collections.test.js
+collections.md | unique, with a key | key equality | typescript/tests/collections.test.ts
+collections.md | unique, with a key | adjacent, not distinct | javascript/tests/collections.test.js
+collections.md | unique, with a key | adjacent, not distinct | typescript/tests/collections.test.ts
+collections.md | unique, with a key | in place | javascript/tests/collections.test.js
+collections.md | unique, with a key | in place | typescript/tests/collections.test.ts
+collections.md | unique, with a key | cost | javascript/tests/cost.test.js
+collections.md | unique, with a key | cost | typescript/tests/cost.test.ts
+collections.md | shuffle and sample | distribution | javascript/tests/random.test.js
+collections.md | shuffle and sample | distribution | typescript/tests/random.test.ts
+collections.md | shuffle and sample | randomness | javascript/tests/random.test.js
+collections.md | shuffle and sample | randomness | typescript/tests/random.test.ts
+collections.md | shuffle and sample | k out of range | javascript/tests/random.test.js
+collections.md | shuffle and sample | k out of range | typescript/tests/random.test.ts
+collections.md | shuffle and sample | sample and the input | javascript/tests/random.test.js
+collections.md | shuffle and sample | sample and the input | typescript/tests/random.test.ts
+collections.md | shuffle and sample | the sample's own order | javascript/tests/random.test.js
+collections.md | shuffle and sample | the sample's own order | typescript/tests/random.test.ts
+collections.md | shuffle and sample | cost | javascript/tests/cost.test.js
+collections.md | shuffle and sample | cost | typescript/tests/cost.test.ts
+collections.md | get_or | a stored falsy value | javascript/tests/collections.test.js
+collections.md | get_or | a stored falsy value | typescript/tests/collections.test.ts
+collections.md | get_or | probes | javascript/tests/cost.test.js
+collections.md | get_or | probes | typescript/tests/cost.test.ts
+collections.md | get_or | the map | javascript/tests/collections.test.js
+collections.md | get_or | the map | typescript/tests/collections.test.ts
+collections.md | get_or | missing key | javascript/tests/collections.test.js
+collections.md | get_or | missing key | typescript/tests/collections.test.ts
+collections.md | get_or | cost | javascript/tests/cost.test.js
+collections.md | get_or | cost | typescript/tests/cost.test.ts
+collections.md | nth_element | ordering | javascript/tests/collections.test.js
+collections.md | nth_element | ordering | typescript/tests/collections.test.ts
+collections.md | nth_element | k | javascript/tests/collections.test.js
+collections.md | nth_element | k | typescript/tests/collections.test.ts
+collections.md | nth_element | the two sides | javascript/tests/collections.test.js
+collections.md | nth_element | the two sides | typescript/tests/collections.test.ts
+collections.md | nth_element | stability | untestable: the row promises no stability, so no outcome can be judged wrong
+collections.md | nth_element | NaN | javascript/tests/collections.test.js
+collections.md | nth_element | NaN | typescript/tests/collections.test.ts
+collections.md | nth_element | algorithm | javascript/tests/cost.test.js
+collections.md | nth_element | algorithm | typescript/tests/cost.test.ts
+collections.md | nth_element | cost | javascript/tests/cost.test.js
+collections.md | nth_element | cost | typescript/tests/cost.test.ts
+collections.md | merge | precondition | javascript/tests/collections.test.js
+collections.md | merge | precondition | typescript/tests/collections.test.ts
+collections.md | merge | ties | javascript/tests/collections.test.js
+collections.md | merge | ties | typescript/tests/collections.test.ts
+collections.md | merge | ordering | javascript/tests/collections.test.js
+collections.md | merge | ordering | typescript/tests/collections.test.ts
+collections.md | merge | the inputs | javascript/tests/collections.test.js
+collections.md | merge | the inputs | typescript/tests/collections.test.ts
+collections.md | merge | cost | javascript/tests/cost.test.js
+collections.md | merge | cost | typescript/tests/cost.test.ts
+collections.md | smallest and largest | order of the result | javascript/tests/collections.test.js
+collections.md | smallest and largest | order of the result | typescript/tests/collections.test.ts
+collections.md | smallest and largest | k | javascript/tests/collections.test.js
+collections.md | smallest and largest | k | typescript/tests/collections.test.ts
+collections.md | smallest and largest | ties | untestable: which of the equal elements is kept is unspecified, so no outcome can be judged wrong
+collections.md | smallest and largest | the input | javascript/tests/collections.test.js
+collections.md | smallest and largest | the input | typescript/tests/collections.test.ts
+collections.md | smallest and largest | algorithm | javascript/tests/cost.test.js
+collections.md | smallest and largest | algorithm | typescript/tests/cost.test.ts
+collections.md | smallest and largest | cost | javascript/tests/cost.test.js
+collections.md | smallest and largest | cost | typescript/tests/cost.test.ts
+collections.md | chunk_by | the predicate | javascript/tests/collections.test.js
+collections.md | chunk_by | the predicate | typescript/tests/collections.test.ts
+collections.md | chunk_by | predicate calls | javascript/tests/cost.test.js
+collections.md | chunk_by | predicate calls | typescript/tests/cost.test.ts
+collections.md | chunk_by | empty input | javascript/tests/collections.test.js
+collections.md | chunk_by | empty input | typescript/tests/collections.test.ts
+collections.md | chunk_by | order | javascript/tests/collections.test.js
+collections.md | chunk_by | order | typescript/tests/collections.test.ts
+collections.md | chunk_by | cost | javascript/tests/cost.test.js
+collections.md | chunk_by | cost | typescript/tests/cost.test.ts
+collections.md | zip_longest | element types | untestable: JavaScript has no element type to hold both sides to; TypeScript's is checked at compile time
+collections.md | zip_longest | element types | typescript/tests/types.test.ts
+collections.md | zip_longest | length | javascript/tests/collections.test.js
+collections.md | zip_longest | length | typescript/tests/collections.test.ts
+collections.md | zip_longest | both empty | javascript/tests/collections.test.js
+collections.md | zip_longest | both empty | typescript/tests/collections.test.ts
+collections.md | zip_longest | cost | javascript/tests/cost.test.js
+collections.md | zip_longest | cost | typescript/tests/cost.test.ts
+collections.md | choice | distribution | javascript/tests/random.test.js
+collections.md | choice | distribution | typescript/tests/random.test.ts
+collections.md | choice | randomness | javascript/tests/random.test.js
+collections.md | choice | randomness | typescript/tests/random.test.ts
+collections.md | choice | empty input | javascript/tests/random.test.js
+collections.md | choice | empty input | typescript/tests/random.test.ts
+collections.md | choice | cost | javascript/tests/cost.test.js
+collections.md | choice | cost | typescript/tests/cost.test.ts
+combinatorics.md | combinations and permutations | r out of range | javascript/tests/combinatorics.test.js
+combinatorics.md | combinations and permutations | r out of range | typescript/tests/combinatorics.test.ts
+combinatorics.md | combinations and permutations | r == 0 | javascript/tests/combinatorics.test.js
+combinatorics.md | combinations and permutations | r == 0 | typescript/tests/combinatorics.test.ts
+combinatorics.md | combinations and permutations | laziness | javascript/tests/combinatorics.test.js
+combinatorics.md | combinations and permutations | laziness | typescript/tests/combinatorics.test.ts
+combinatorics.md | combinations and permutations | buffer reuse | javascript/tests/combinatorics.test.js
+combinatorics.md | combinations and permutations | buffer reuse | typescript/tests/combinatorics.test.ts
+combinatorics.md | combinations and permutations | duplicates | javascript/tests/combinatorics.test.js
+combinatorics.md | combinations and permutations | duplicates | typescript/tests/combinatorics.test.ts
+combinatorics.md | combinations and permutations | the input | untestable: JavaScript does not reject a non-array, whatever the row says (see js-ts-findings.md); TypeScript's signature refuses one at compile time
+combinatorics.md | combinations and permutations | the input | typescript/tests/types.test.ts
+combinatorics.md | combinations and permutations | passes | javascript/tests/combinatorics.test.js
+combinatorics.md | combinations and permutations | passes | typescript/tests/combinatorics.test.ts
+combinatorics.md | combinations and permutations | cost | javascript/tests/cost.test.js
+combinatorics.md | combinations and permutations | cost | typescript/tests/cost.test.ts
+combinatorics.md | next_permutation and prev_permutation | ordering | javascript/tests/combinatorics.test.js
+combinatorics.md | next_permutation and prev_permutation | ordering | typescript/tests/combinatorics.test.ts
+combinatorics.md | next_permutation and prev_permutation | empty or single element | javascript/tests/combinatorics.test.js
+combinatorics.md | next_permutation and prev_permutation | empty or single element | typescript/tests/combinatorics.test.ts
+combinatorics.md | next_permutation and prev_permutation | duplicates | javascript/tests/combinatorics.test.js
+combinatorics.md | next_permutation and prev_permutation | duplicates | typescript/tests/combinatorics.test.ts
+combinatorics.md | next_permutation and prev_permutation | cost | javascript/tests/cost.test.js
+combinatorics.md | next_permutation and prev_permutation | cost | typescript/tests/cost.test.ts
+io-input.md | Signature parity | scalar read | javascript/tests/io.test.js
+io-input.md | Signature parity | scalar read | typescript/tests/io.test.ts
+io-input.md | Signature parity | several scalars, one call | javascript/tests/io.test.js
+io-input.md | Signature parity | several scalars, one call | typescript/tests/io.test.ts
+io-input.md | Signature parity | read n values | javascript/tests/io.test.js
+io-input.md | Signature parity | read n values | typescript/tests/io.test.ts
+io-input.md | Signature parity | read one line, split | javascript/tests/io.test.js
+io-input.md | Signature parity | read one line, split | typescript/tests/io.test.ts
+io-input.md | Signature parity | skip | javascript/tests/io.test.js
+io-input.md | Signature parity | skip | typescript/tests/io.test.ts
+math.md | sum | call | javascript/tests/math.test.js
+math.md | sum | call | typescript/tests/math.test.ts
+math.md | sum | result type | javascript/tests/math.test.js
+math.md | sum | result type | typescript/tests/types.test.ts
+math.md | sum | empty input | javascript/tests/math.test.js
+math.md | sum | empty input | typescript/tests/math.test.ts
+math.md | sum | integers | javascript/tests/math.test.js
+math.md | sum | integers | typescript/tests/math.test.ts
+math.md | sum | an infinity or a NaN among the values | javascript/tests/math.test.js
+math.md | sum | an infinity or a NaN among the values | typescript/tests/math.test.ts
+math.md | sum | a total past the type's range | javascript/tests/math.test.js
+math.md | sum | a total past the type's range | typescript/tests/math.test.ts
+math.md | sum | nothing but negative zeros | javascript/tests/math.test.js
+math.md | sum | nothing but negative zeros | typescript/tests/math.test.ts
+math.md | sum | space | untestable: the partials are internal to sum, and no seam shows their length
+math.md | sum | cost | javascript/tests/local/sum_speed.js
+math.md | sum | cost | typescript/tests/local/sum_speed.ts
+math.md | max and min | result type | javascript/tests/math.test.js
+math.md | max and min | result type | typescript/tests/types.test.ts
+math.md | max and min | empty input | javascript/tests/math.test.js
+math.md | max and min | empty input | typescript/tests/math.test.ts
+math.md | max and min | arity | javascript/tests/math.test.js
+math.md | max and min | arity | typescript/tests/math.test.ts
+math.md | max and min | cost | javascript/tests/cost.test.js
+math.md | max and min | cost | typescript/tests/cost.test.ts
+math.md | max and min | extra space | javascript/tests/cost.test.js
+math.md | max and min | extra space | typescript/tests/cost.test.ts
+math.md | max and min | ties | untestable: numbers that compare equal differ only as 0 and -0, where Math.max and Math.min do not keep the earliest (see js-ts-findings.md)
+math.md | gcd and lcm | empty input | javascript/tests/math.test.js
+math.md | gcd and lcm | empty input | typescript/tests/math.test.ts
+math.md | gcd and lcm | zero elements | javascript/tests/math.test.js
+math.md | gcd and lcm | zero elements | typescript/tests/math.test.ts
+math.md | gcd and lcm | sign | javascript/tests/math.test.js
+math.md | gcd and lcm | sign | typescript/tests/math.test.ts
+math.md | gcd and lcm | result type | untestable: a number has no fixed-width type to wrap in; past the safe range the doc promises only lost exactness
+math.md | gcd and lcm | overflow containment | javascript/tests/math.test.js
+math.md | gcd and lcm | overflow containment | typescript/tests/math.test.ts
+math.md | gcd and lcm | input | javascript/tests/math.test.js
+math.md | gcd and lcm | input | typescript/tests/math.test.ts
+math.md | gcd and lcm | a value that is not an integer | javascript/tests/math.test.js
+math.md | gcd and lcm | a value that is not an integer | typescript/tests/math.test.ts
+math.md | popcount and trailing_zeros | zero | javascript/tests/math.test.js
+math.md | popcount and trailing_zeros | zero | typescript/tests/math.test.ts
+math.md | popcount and trailing_zeros | negative input | javascript/tests/math.test.js
+math.md | popcount and trailing_zeros | negative input | typescript/tests/math.test.ts
+math.md | popcount and trailing_zeros | JS's domain | javascript/tests/math.test.js
+math.md | popcount and trailing_zeros | JS's domain | typescript/tests/math.test.ts
+math.md | popcount and trailing_zeros | cost | untestable: a fixed sequence of integer operations with no loop and no seam to count them
+math.md | max_by and min_by | ties | javascript/tests/math.test.js
+math.md | max_by and min_by | ties | typescript/tests/math.test.ts
+math.md | max_by and min_by | empty input | javascript/tests/math.test.js
+math.md | max_by and min_by | empty input | typescript/tests/math.test.ts
+math.md | max_by and min_by | key vs comparator | javascript/tests/math.test.js
+math.md | max_by and min_by | key vs comparator | typescript/tests/math.test.ts
+math.md | max_by and min_by | key calls | javascript/tests/cost.test.js
+math.md | max_by and min_by | key calls | typescript/tests/cost.test.ts
+math.md | max_by and min_by | cost | javascript/tests/cost.test.js
+math.md | max_by and min_by | cost | typescript/tests/cost.test.ts
+math.md | minmax | ties | javascript/tests/math.test.js
+math.md | minmax | ties | typescript/tests/math.test.ts
+math.md | minmax | empty input | javascript/tests/math.test.js
+math.md | minmax | empty input | typescript/tests/math.test.ts
+math.md | minmax | passes | javascript/tests/math.test.js
+math.md | minmax | passes | typescript/tests/math.test.ts
+math.md | minmax | NaN | javascript/tests/math.test.js
+math.md | minmax | NaN | typescript/tests/math.test.ts
+math.md | minmax | cost | javascript/tests/cost.test.js
+math.md | minmax | cost | typescript/tests/cost.test.ts
+math.md | mod_pow | result | javascript/tests/math.test.js
+math.md | mod_pow | result | typescript/tests/math.test.ts
+math.md | mod_pow | mod | javascript/tests/math.test.js
+math.md | mod_pow | mod | typescript/tests/math.test.ts
+math.md | mod_pow | exp | javascript/tests/math.test.js
+math.md | mod_pow | exp | typescript/tests/math.test.ts
+math.md | mod_pow | exp == 0 | javascript/tests/math.test.js
+math.md | mod_pow | exp == 0 | typescript/tests/math.test.ts
+math.md | mod_pow | overflow | javascript/tests/math.test.js
+math.md | mod_pow | overflow | typescript/tests/math.test.ts
+math.md | mod_pow | precondition failures | javascript/tests/math.test.js
+math.md | mod_pow | precondition failures | typescript/tests/math.test.ts
+math.md | mod_pow | cost | javascript/tests/cost.test.js
+math.md | mod_pow | cost | typescript/tests/cost.test.ts
+math.md | random_int | range | javascript/tests/random.test.js
+math.md | random_int | range | typescript/tests/random.test.ts
+math.md | random_int | bias | javascript/tests/random.test.js
+math.md | random_int | bias | typescript/tests/random.test.ts
+math.md | random_int | n | javascript/tests/random.test.js
+math.md | random_int | n | typescript/tests/random.test.ts
+math.md | random_int | randomness | javascript/tests/random.test.js
+math.md | random_int | randomness | typescript/tests/random.test.ts
+math.md | random_int | cost | javascript/tests/cost.test.js
+math.md | random_int | cost | typescript/tests/cost.test.ts
+math.md | bit_width | zero | javascript/tests/math.test.js
+math.md | bit_width | zero | typescript/tests/math.test.ts
+math.md | bit_width | negative input | javascript/tests/math.test.js
+math.md | bit_width | negative input | typescript/tests/math.test.ts
+math.md | bit_width | JavaScript's domain | javascript/tests/math.test.js
+math.md | bit_width | JavaScript's domain | typescript/tests/math.test.ts
+math.md | bit_width | cost | untestable: one Math.clz32 and a subtraction, with no seam to count them
+search.md | lower_bound and upper_bound | precondition | javascript/tests/search.test.js
+search.md | lower_bound and upper_bound | precondition | typescript/tests/search.test.ts
+search.md | lower_bound and upper_bound | empty input | javascript/tests/search.test.js
+search.md | lower_bound and upper_bound | empty input | typescript/tests/search.test.ts
+search.md | lower_bound and upper_bound | value above every element | javascript/tests/search.test.js
+search.md | lower_bound and upper_bound | value above every element | typescript/tests/search.test.ts
+search.md | lower_bound and upper_bound | comparison | javascript/tests/cost.test.js
+search.md | lower_bound and upper_bound | comparison | typescript/tests/cost.test.ts
+search.md | lower_bound and upper_bound | cost | javascript/tests/cost.test.js
+search.md | lower_bound and upper_bound | cost | typescript/tests/cost.test.ts
+search.md | lower_bound and upper_bound | midpoint | javascript/tests/search.test.js
+search.md | lower_bound and upper_bound | midpoint | typescript/tests/search.test.ts
+search.md | binary_search | precondition | javascript/tests/search.test.js
+search.md | binary_search | precondition | typescript/tests/search.test.ts
+search.md | binary_search | empty input | javascript/tests/search.test.js
+search.md | binary_search | empty input | typescript/tests/search.test.ts
+search.md | binary_search | comparison | javascript/tests/search.test.js
+search.md | binary_search | comparison | typescript/tests/search.test.ts
+search.md | binary_search | cost | javascript/tests/cost.test.js
+search.md | binary_search | cost | typescript/tests/cost.test.ts
+search.md | search | empty sub | javascript/tests/search.test.js
+search.md | search | empty sub | typescript/tests/search.test.ts
+search.md | search | sub longer than values | javascript/tests/search.test.js
+search.md | search | sub longer than values | typescript/tests/search.test.ts
+search.md | search | equality | javascript/tests/search.test.js
+search.md | search | equality | typescript/tests/search.test.ts
+search.md | search | cost | javascript/tests/cost.test.js
+search.md | search | cost | typescript/tests/cost.test.ts
+strings.md | count_substring | empty sub | javascript/tests/strings.test.js
+strings.md | count_substring | empty sub | typescript/tests/strings.test.ts
+strings.md | count_substring | sub longer than s | javascript/tests/strings.test.js
+strings.md | count_substring | sub longer than s | typescript/tests/strings.test.ts
+strings.md | count_substring | overlap | javascript/tests/strings.test.js
+strings.md | count_substring | overlap | typescript/tests/strings.test.ts
+strings.md | count_substring | unit | javascript/tests/strings.test.js
+strings.md | count_substring | unit | typescript/tests/strings.test.ts
+strings.md | count_substring | cost | javascript/tests/cost.test.js
+strings.md | count_substring | cost | typescript/tests/cost.test.ts
+strings.md | reverse | unit | javascript/tests/strings.test.js
+strings.md | reverse | unit | typescript/tests/strings.test.ts
+strings.md | reverse | combining marks | javascript/tests/strings.test.js
+strings.md | reverse | combining marks | typescript/tests/strings.test.ts
+strings.md | reverse | empty input | javascript/tests/strings.test.js
+strings.md | reverse | empty input | typescript/tests/strings.test.ts
+strings.md | reverse | cost | untestable: a spread and a join of the host string, with no seam to count them
+strings.md | with_char_at | index | javascript/tests/strings.test.js
+strings.md | with_char_at | index | typescript/tests/strings.test.ts
+strings.md | with_char_at | negative index | javascript/tests/strings.test.js
+strings.md | with_char_at | negative index | typescript/tests/strings.test.ts
+strings.md | with_char_at | out of range | javascript/tests/strings.test.js
+strings.md | with_char_at | out of range | typescript/tests/strings.test.ts
+strings.md | with_char_at | c | javascript/tests/strings.test.js
+strings.md | with_char_at | c | typescript/tests/strings.test.ts
+strings.md | with_char_at | the original | javascript/tests/strings.test.js
+strings.md | with_char_at | the original | typescript/tests/strings.test.ts
+strings.md | with_char_at | cost | untestable: a spread and a join of the host string, with no seam to count an allocation
+strings.md | split_n | n | javascript/tests/strings.test.js
+strings.md | split_n | n | typescript/tests/strings.test.ts
+strings.md | split_n | fewer separators than n - 1 | javascript/tests/strings.test.js
+strings.md | split_n | fewer separators than n - 1 | typescript/tests/strings.test.ts
+strings.md | split_n | empty sep | javascript/tests/strings.test.js
+strings.md | split_n | empty sep | typescript/tests/strings.test.ts
+strings.md | split_n | empty pieces | javascript/tests/strings.test.js
+strings.md | split_n | empty pieces | typescript/tests/strings.test.ts
+strings.md | split_n | cost | javascript/tests/cost.test.js
+strings.md | split_n | cost | typescript/tests/cost.test.ts
+collections.md | count and count_if | empty input | python/tests/test_collections.py
+collections.md | count and count_if | extra space | python/tests/test_collections.py
+collections.md | count and count_if | input | python/tests/test_collections.py
+collections.md | reduce_many | seed | python/tests/test_collections.py
+collections.md | reduce_many | argument shape | python/tests/test_collections.py
+collections.md | reduce_many | input | python/tests/test_collections.py
+collections.md | reduce_many | accumulator types | python/tests/test_collections.py
+collections.md | reduce_many | arity | python/tests/test_collections.py
+collections.md | reduce_many | evaluation order | python/tests/test_collections.py
+collections.md | reduce_many | cost | python/tests/test_cost.py
+collections.md | unique, with a key | which survives | python/tests/test_collections.py
+collections.md | unique, with a key | key equality | python/tests/test_collections.py
+collections.md | unique, with a key | adjacent, not distinct | python/tests/test_collections.py
+collections.md | unique, with a key | in place | python/tests/test_collections.py
+collections.md | unique, with a key | cost | python/tests/test_cost.py
+collections.md | distinct | which copy is kept | python/tests/test_collections.py
+collections.md | distinct | sameness | python/tests/test_collections.py
+collections.md | distinct | the input | python/tests/test_collections.py
+collections.md | distinct | empty input | python/tests/test_collections.py
+collections.md | distinct | Python's elements | python/tests/test_collections.py
+collections.md | distinct | cost | python/tests/test_cost.py
+collections.md | group_by | order within a group | python/tests/test_collections.py
+collections.md | group_by | order of the groups | python/tests/test_collections.py
+collections.md | group_by | key calls | python/tests/test_collections.py
+collections.md | group_by | empty input | python/tests/test_collections.py
+collections.md | group_by | cost | python/tests/test_regressions.py
+collections.md | nth_element | ordering | python/tests/test_collections.py
+collections.md | nth_element | k | python/tests/test_collections.py
+collections.md | nth_element | the two sides | python/tests/test_collections.py
+collections.md | nth_element | stability | untestable: the row promises no stability; no outcome can be judged wrong
+collections.md | nth_element | NaN | python/tests/test_collections.py
+collections.md | nth_element | algorithm | python/tests/test_cost.py
+collections.md | nth_element | cost | python/tests/test_cost.py
+io-input.md | Signature parity | scalar read | python/tests/test_input.py
+io-input.md | Signature parity | several scalars, one call | python/tests/test_input.py
+io-input.md | Signature parity | read n values | python/tests/test_input.py
+io-input.md | Signature parity | read one line, split | python/tests/test_input.py
+io-input.md | Signature parity | skip | python/tests/test_input.py
+math.md | sign | zero | python/tests/test_math.py
+math.md | sign | floats | untestable: the row puts floats out of scope for Python; nothing is promised
+math.md | sign | branches | python/tests/test_math.py
+math.md | sign | result type | python/tests/test_math.py
+math.md | sign | cost | python/tests/test_cost.py
+math.md | popcount and trailing_zeros | zero | python/tests/test_math.py
+math.md | popcount and trailing_zeros | negative input | python/tests/test_math.py
+math.md | popcount and trailing_zeros | cost | python/tests/test_cost.py
+math.md | minmax | ties | python/tests/test_math.py
+math.md | minmax | empty input | python/tests/test_math.py
+math.md | minmax | passes | python/tests/test_math.py
+math.md | minmax | NaN | python/tests/test_math.py
+math.md | minmax | cost | python/tests/test_cost.py
+search.md | binary_search | precondition | python/tests/test_search.py
+search.md | binary_search | empty input | python/tests/test_search.py
+search.md | binary_search | comparison | python/tests/test_search.py
+search.md | binary_search | cost | python/tests/test_cost.py
+search.md | search | empty sub | python/tests/test_search.py
+search.md | search | sub longer than values | python/tests/test_search.py
+search.md | search | equality | python/tests/test_search.py
+search.md | search | cost | python/tests/test_cost.py
+search.md | mismatch | equal sequences | python/tests/test_search.py
+search.md | mismatch | either empty | python/tests/test_search.py
+search.md | mismatch | result | python/tests/test_search.py
+search.md | mismatch | cost | python/tests/test_cost.py
+strings.md | with_char_at | index | python/tests/test_strings.py
+strings.md | with_char_at | negative index | python/tests/test_strings.py
+strings.md | with_char_at | out of range | python/tests/test_strings.py
+strings.md | with_char_at | c | python/tests/test_strings.py
+strings.md | with_char_at | the original | python/tests/test_strings.py
+strings.md | with_char_at | cost | python/tests/test_cost.py
+collections.md | reduce_many | seed | ruby/test/reduce_many_test.rb
+collections.md | reduce_many | argument shape | ruby/test/reduce_many_test.rb
+collections.md | reduce_many | input | ruby/test/reduce_many_test.rb
+collections.md | reduce_many | accumulator types | ruby/test/reduce_many_test.rb
+collections.md | reduce_many | arity | ruby/test/reduce_many_test.rb
+collections.md | reduce_many | evaluation order | ruby/test/reduce_many_test.rb
+collections.md | reduce_many | cost | ruby/test/cost_test.rb
+collections.md | nth_element | ordering | ruby/test/nth_element_test.rb
+collections.md | nth_element | k | ruby/test/nth_element_test.rb
+collections.md | nth_element | the two sides | ruby/test/nth_element_test.rb
+collections.md | nth_element | stability | untestable: the row promises no stability, so no outcome is wrong
+collections.md | nth_element | NaN | ruby/test/nth_element_test.rb
+collections.md | nth_element | algorithm | ruby/test/cost_test.rb
+collections.md | nth_element | cost | ruby/test/cost_test.rb
+collections.md | merge | precondition | ruby/test/merge_test.rb
+collections.md | merge | ties | ruby/test/boundaries_test.rb
+collections.md | merge | ordering | ruby/test/merge_test.rb
+collections.md | merge | the inputs | ruby/test/boundaries_test.rb
+collections.md | merge | cost | ruby/test/cost_test.rb
+collections.md | zip_longest | element types | ruby/test/zip_longest_test.rb
+collections.md | zip_longest | length | ruby/test/zip_longest_test.rb
+collections.md | zip_longest | both empty | ruby/test/zip_longest_test.rb
+collections.md | zip_longest | cost | ruby/test/cost_test.rb
+math.md | popcount and trailing_zeros | zero | ruby/test/trailing_zeros_test.rb
+math.md | popcount and trailing_zeros | negative input | ruby/test/trailing_zeros_test.rb
+math.md | popcount and trailing_zeros | cost | ruby/test/cost_test.rb
+io-input.md | Signature parity | scalar read | ruby/test/read_test.rb
+io-input.md | Signature parity | several scalars, one call | ruby/test/read_test.rb
+io-input.md | Signature parity | read n values | ruby/test/read_test.rb
+io-input.md | Signature parity | read one line, split | ruby/test/readln_test.rb
+io-input.md | Signature parity | skip | ruby/test/skip_input_test.rb

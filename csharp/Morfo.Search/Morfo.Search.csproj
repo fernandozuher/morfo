@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Morfo.Search</PackageId>
+    <Description>LowerBound and UpperBound — the insertion points List&lt;T&gt;.BinarySearch cannot report.</Description>
+  </PropertyGroup>
+
+</Project>

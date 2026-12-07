@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Reader captures Console.In once, so its tests go through a real process:
+    Morfo.Tests launches this with text on stdin and compares what comes back.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Morfo.Tests\Cultures.cs" Link="Cultures.cs" />
+    <ProjectReference Include="..\Morfo.IO\Morfo.IO.csproj" />
+  </ItemGroup>
+
+</Project>

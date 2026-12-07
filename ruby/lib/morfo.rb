@@ -1,0 +1,16 @@
+# frozen_string_literal: true
+
+require_relative "morfo/version"
+require_relative "morfo/tokenizer"
+require_relative "morfo/cast"
+require_relative "morfo/read"
+require_relative "morfo/readln"
+require_relative "morfo/reduce_many"
+require_relative "morfo/skip_input"
+require_relative "morfo/skip_input_ln"
+require_relative "morfo/or_if_nil"
+require_relative "morfo/or_if_falsy"
+require_relative "morfo/trailing_zeros"
+require_relative "morfo/nth_element"
+require_relative "morfo/merge"
+require_relative "morfo/zip_longest"

@@ -1,0 +1,48 @@
+{
+  "name": "morfo-js",
+  "version": "0.1.0",
+  "description": "Ergonomic competitive-programming input reading, plus the collections, search, combinatorics, strings, math and nullish helpers JavaScript leaves out",
+  "keywords": [
+    "competitive-programming",
+    "stdin",
+    "input",
+    "hackerrank",
+    "gcd",
+    "lcm",
+    "counter"
+  ],
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "sideEffects": false,
+  "files": [
+    "src",
+    "!src/*.test.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "author": "Fernando Cavalcante",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fernandozuher/morfo.git",
+    "directory": "javascript"
+  },
+  "bugs": {
+    "url": "https://github.com/fernandozuher/morfo/issues"
+  },
+  "homepage": "https://github.com/fernandozuher/morfo/tree/main/javascript#readme",
+  "scripts": {
+    "test": "node --test 'src/**/*.test.js' 'tests/**/*.test.js'",
+    "format": "prettier --write .",
+    "example:basic": "node examples/basic.js"
+  },
+  "devDependencies": {
+    "prettier": "^3.9.6"
+  }
+}

@@ -1,0 +1,55 @@
+# .NET (C#) — the only MSBuild left here. The Visual Studio entries that
+# stood alongside these (.vs/, x64/, *.vcxproj.user, *.suo, Backup/,
+# UpgradeLog.htm) went with the toolchain; bin/ and obj/ cover everything
+# `dotnet build` writes, Debug/Release configurations included.
+bin/
+obj/
+*.nupkg
+
+# CMake (C++, C) — build/ is already covered by the Gradle entry below
+CMakeUserPresets.json
+
+# Rust
+target/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Ruby
+*.gem
+
+# Node (JavaScript / TypeScript)
+node_modules/
+dist/
+build/
+
+# Gradle (Java)
+.gradle/
+build/
+
+# JetBrains IDE project folders (per-developer, not part of the library)
+**/.idea/
+
+# tests/run_tests.py build cache
+tests/.cache/
+
+# Claude Code local settings and personal tooling
+**/.claude/settings.local.json
+**/.claude/skills/
+
+# Temporary working notes (not part of the project)
+HANDOFF.md
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Built by tests/run_all.py for the I/O fixtures
+.iodriver
+
+# CI scratch files, written by the workflow when run locally
+build.log
+out.txt

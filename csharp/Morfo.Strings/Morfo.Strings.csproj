@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Morfo.Strings</PackageId>
+    <Description>WithCharAt, ReplaceFirst, Repeat and Reverse — the string operations the BCL leaves to a round trip or a Regex.</Description>
+  </PropertyGroup>
+
+</Project>

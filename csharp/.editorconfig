@@ -1,0 +1,17 @@
+# What `dotnet format whitespace` holds the port to, and what an editor is told.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{cs,csproj,props,sln}]
+indent_style = space
+
+[*.cs]
+indent_size = 4
+
+[*.{csproj,props}]
+indent_size = 2

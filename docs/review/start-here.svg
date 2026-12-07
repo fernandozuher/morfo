@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Os quatro passos antes de começar a revisão</title>
+  <desc id="d">1. Licença e uso de IA. 2. Guia do revisor. 3. Fork do morfo no GitHub. 4. Página do seu port. Depois, a revisão começa pela entrada do port.</desc>
+
+  <rect x="1" y="1" width="718" height="398" rx="14" fill="#ffffff" stroke="#d8dee4"/>
+
+  <!-- the path -->
+  <line x1="60" y1="56" x2="60" y2="272" stroke="#c9d6f2" stroke-width="3" stroke-linecap="round"/>
+  <line x1="60" y1="272" x2="60" y2="344" stroke="#bfe5cc" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8"/>
+
+  <g font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <circle cx="60" cy="56" r="17" fill="#2f5fd0"/><text x="60" y="61">1</text>
+    <circle cx="60" cy="128" r="17" fill="#2f5fd0"/><text x="60" y="133">2</text>
+    <circle cx="60" cy="200" r="17" fill="#2f5fd0"/><text x="60" y="205">3</text>
+    <circle cx="60" cy="272" r="17" fill="#2f5fd0"/><text x="60" y="277">4</text>
+  </g>
+
+  <g fill="#1f2328" font-size="17" font-weight="600">
+    <text x="96" y="52">Licença e uso de IA</text>
+    <text x="96" y="124">Guia do revisor</text>
+    <text x="96" y="196">Fork do morfo no GitHub</text>
+    <text x="96" y="268">Página do seu port</text>
+  </g>
+
+  <g fill="#59636e" font-size="14">
+    <text x="96" y="74">Qual licença vale para o que você escrever, e como você pode usar IA.</text>
+    <text x="96" y="146">As etapas da revisão, as respostas possíveis e como enviar.</text>
+    <text x="96" y="218">Você trabalha no seu fork e envia pull requests para o morfo.</text>
+    <text x="96" y="290">A ordem dos módulos e o estado de cada etapa.</text>
+  </g>
+
+  <!-- where the review begins -->
+  <circle cx="60" cy="344" r="17" fill="#ffffff" stroke="#1a7f4b" stroke-width="3"/>
+  <path d="M55 335 L69 344 L55 353 Z" fill="#1a7f4b"/>
+  <text x="96" y="340" fill="#1a7f4b" font-size="17" font-weight="600">A revisão começa</text>
+  <text x="96" y="362" fill="#59636e" font-size="14">A primeira etapa é a entrada do port: rodar os testes.</text>
+</svg>

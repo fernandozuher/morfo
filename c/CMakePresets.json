@@ -1,0 +1,65 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "clang",
+            "displayName": "Clang (C23)",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/clang",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "gcc",
+            "displayName": "GCC (C23)",
+            "description": "Kept because the port's convention is GCC C23; MSVC is never a valid target here, since cl.exe has no VLAs.",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/gcc",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "gcc",
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "ndebug",
+            "inherits": "clang",
+            "displayName": "Clang (C23), Release with NDEBUG",
+            "description": "The asserts guarding preconditions compiled out. The suite must pass here too, since nothing in it may depend on an assert firing. Where the compiler has a versioned name only, add -DCMAKE_C_COMPILER=clang-23.",
+            "binaryDir": "${sourceDir}/build/ndebug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "asan",
+            "inherits": "clang",
+            "displayName": "Clang (C23) + ASan/UBSan",
+            "description": "Debug build with the address and undefined-behaviour sanitizers. This is the configuration that catches the two bug classes this port is most exposed to: an out-of-bounds write from a bad element count, and signed overflow in the math folds. Run the C solutions under it before a release.",
+            "binaryDir": "${sourceDir}/build/asan",
+            "cacheVariables": {
+                "CMAKE_C_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all",
+                "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "clang",
+            "configurePreset": "clang"
+        },
+        {
+            "name": "gcc",
+            "configurePreset": "gcc"
+        },
+        {
+            "name": "ndebug",
+            "configurePreset": "ndebug"
+        },
+        {
+            "name": "asan",
+            "configurePreset": "asan"
+        }
+    ]
+}

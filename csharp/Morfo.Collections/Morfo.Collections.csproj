@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Morfo.Collections</PackageId>
+    <Description>Counter and AggregateMany — a frequency map, and k folds over one traversal.</Description>
+  </PropertyGroup>
+
+</Project>
