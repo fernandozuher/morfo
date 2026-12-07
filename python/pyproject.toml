@@ -33,6 +33,6 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 # Named explicitly rather than left to flat-layout autodiscovery, which also
-# picks up main.py — a scratch entry point that is not part of the package.
+# picks up examples/ — the example program, which is not part of the package.
 [tool.setuptools]
 packages = ["morfo"]

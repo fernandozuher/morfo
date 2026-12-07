@@ -1,9 +1,9 @@
 // Compile-checked usage reference for the morfo C++ API.
 //
-// This file is built as part of MorfoClient but is never called — its
+// This file is built as part of the basic example but is never called — its
 // only job is to fail the build if a signature documented in
 // ../README.md or ../../docs/modules/io-input.md stops compiling.
-// MorfoClient.cpp holds the actual runnable example (main()).
+// basic.cpp holds the actual runnable example (main()).
 
 import std;
 import morfo;

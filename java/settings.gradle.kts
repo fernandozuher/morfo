@@ -1,2 +1,2 @@
 rootProject.name = "morfo"
-include("lib", "app")
+include("lib", "examples")

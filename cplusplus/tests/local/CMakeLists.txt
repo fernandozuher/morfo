@@ -11,7 +11,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_CXX_MODULE_STD ON)
 
-add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/../../MorfoLibrary morfo)
+add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/../../lib morfo)
 
 add_executable(growth growth.cpp)
 target_link_libraries(growth PRIVATE morfo)

@@ -230,5 +230,5 @@ dotnet build Morfo.sln --nologo -warnaserror
 dotnet run --project Morfo.Tests              # the suite
 python3 ../tests/run_io.py csharp             # the shared I/O fixtures
 dotnet pack Morfo.sln --nologo -o /tmp/nupkg  # the seven packages
-dotnet run --project MorfoClient < input.txt
+dotnet run --project examples < input.txt
 ```

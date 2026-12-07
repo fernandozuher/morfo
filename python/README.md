@@ -144,7 +144,7 @@ python3 -m unittest discover -s tests       # the suite
 python3 ../tests/run_io.py python           # the shared I/O fixtures
 python3 -m build --wheel --outdir /tmp/wheel    # needs `pip install build`
 
-python3 main.py < input.txt                 # the example
+PYTHONPATH=. python3 examples/basic.py < input.txt    # the example
 ```
 
 The functions taking their input as arguments carry their contract's edges as

@@ -19,11 +19,11 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # see README.md.
 set(CMAKE_CXX_MODULE_STD ON)
 
-add_subdirectory(MorfoLibrary)
-add_subdirectory(MorfoClient)
+add_subdirectory(lib)
+add_subdirectory(examples)
 
 # include(CTest) defines BUILD_TESTING, on by default; a project pulling in
-# MorfoLibrary by itself never reaches this file and builds no tests.
+# lib/ by itself never reaches this file and builds no tests.
 include(CTest)
 if(BUILD_TESTING)
     add_subdirectory(tests)

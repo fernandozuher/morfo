@@ -26,7 +26,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_CXX_MODULE_STD ON)    # builds the `std` module the library imports
 
-add_subdirectory(/path/to/morfo/cplusplus/MorfoLibrary morfo)
+add_subdirectory(/path/to/morfo/cplusplus/lib morfo)
 
 add_executable(solution solution.cpp)
 target_link_libraries(solution PRIVATE morfo)
@@ -218,7 +218,7 @@ function's behaviour at its edges is written once for the ten ports.
 ```bash
 cmake --preset clang && cmake --build --preset clang
 ctest --test-dir build/clang --output-on-failure    # the suite, one program per file in tests/
-./build/clang/MorfoClient/MorfoClient < input.txt
+./build/clang/examples/basic < input.txt
 ```
 
 `--preset gcc` builds and tests the same under GCC 16 and libstdc++, in `build/gcc`.

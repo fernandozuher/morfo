@@ -72,7 +72,7 @@ jobs:
 
       - name: Smoke test
         run: |
-          printf "$SMOKE_INPUT" | ./build/gcc/MorfoClient/MorfoClient > out.txt
+          printf "$SMOKE_INPUT" | ./build/gcc/examples/basic > out.txt
           printf "$SMOKE_EXPECTED\n" | diff - out.txt
         working-directory: c
 
@@ -84,7 +84,7 @@ jobs:
           cmake --preset asan -DCMAKE_C_COMPILER=${{ matrix.compiler }}
           cmake --build --preset asan
           ctest --test-dir build/asan --output-on-failure --timeout 120
-          printf "$SMOKE_INPUT" | ./build/asan/MorfoClient/MorfoClient
+          printf "$SMOKE_INPUT" | ./build/asan/examples/basic
         working-directory: c
 
   cpp:
@@ -152,7 +152,7 @@ jobs:
 
       - name: Smoke test
         run: |
-          printf "$SMOKE_INPUT" | ./build/clang/MorfoClient/MorfoClient > out.txt
+          printf "$SMOKE_INPUT" | ./build/clang/examples/basic > out.txt
           printf "$SMOKE_EXPECTED\n" | diff - out.txt
         working-directory: cplusplus
 
@@ -206,7 +206,7 @@ jobs:
 
       - name: Smoke test
         run: |
-          printf "$SMOKE_INPUT" | dotnet run --project MorfoClient > out.txt
+          printf "$SMOKE_INPUT" | dotnet run --project examples > out.txt
           printf "$SMOKE_EXPECTED\n" | diff - out.txt
         working-directory: csharp
 

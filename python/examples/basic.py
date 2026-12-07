@@ -1,4 +1,6 @@
 # https://www.hackerrank.com/challenges/plus-minus/problem?isFullScreen=true
+#
+#   PYTHONPATH=. python3 examples/basic.py < input.txt
 
 import morfo
 
