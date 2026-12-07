@@ -50,7 +50,11 @@ quando todos os módulos estão encerrados. Não há uma revisão final do port 
 Cada port em revisão tem a sua página, com a ordem dos módulos e o estado de cada
 etapa:
 
+- [C++](cplusplus/README.md)
 - [Go](go/README.md)
+- [JavaScript](javascript/README.md)
+- [TypeScript](typescript/README.md), revisado depois do de JavaScript, só no que
+  ele tem de diferente
 
 Os outros ports ganham a sua página quando a revisão deles for preparada.
 
@@ -118,6 +122,9 @@ estados:
 | **Não revisado** | O roteiro está sem respostas. |
 | **Revisado** | Você abriu o pull request, com as respostas, o seu nome e a data. |
 | **Aprovado** | O autor fez o merge. É o fim. |
+
+Um port sem revisor de fora é revisado pelo próprio autor. Como quem escreve não é
+quem aprova, os roteiros desse port param em **revisado pelo autor**.
 
 O CI roda em cada pull request, e o autor só aprova com ele verde. Os seus commits
 entram no morfo como você os fez, com o seu nome e o seu e-mail.
