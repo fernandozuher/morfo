@@ -10,7 +10,7 @@ tabelas de "Signature parity" (linhas 118 e 135). No código, só a declaração
 função (nome, parâmetros, retorno): `go/morfonullish/or_if_nil.go`, linha 21, e
 `go/morfonullish/or_if_falsy.go`, linha 24. O corpo fica para a etapa das funções.
 
-Como responder e enviar está em ["Como enviar"](../../README.md#como-enviar), no
+Como responder e enviar está em ["Como enviar"](../../README.pt-BR.md#como-enviar), no
 guia do revisor.
 
 ## Já decidido e ainda em aberto neste módulo

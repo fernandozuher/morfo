@@ -1,146 +1,158 @@
-[Comece aqui](start-here.md) · [1 Licença e IA](../CONTRIBUTING.pt-BR.md) · **2 Guia do revisor** · [3 Fork](https://github.com/fernandozuher/morfo/fork) · [4 Seu port](#os-ports) · Consulta: [Decisões](../decisions.pt-BR.md) · [Perguntas em aberto](../open-questions.pt-BR.md)
+[Start here](start-here.md) · [1 Licence and AI](../CONTRIBUTING.md) · **2 Reviewer's guide** · [3 Fork](https://github.com/fernandozuher/morfo/fork) · [4 Your port](#the-ports) · Reference: [Decisions](../decisions.md) · [Open questions](../open-questions.md)
 
-# Guia do revisor
+# Reviewer's guide
 
-Este guia explica como funciona a revisão de um port: as etapas, as respostas que
-você pode dar, como enviar e quem aprova. Os detalhes de cada campo estão nos
-próprios roteiros.
+This guide explains how the review of a port works: the stages, the answers you can
+give, how to send them and who approves. The details of each field are in the
+walkthroughs themselves.
 
-## Onde você trabalha
+This is the text that holds; [README.pt-BR.md](README.pt-BR.md) is its translation
+into Portuguese.
 
-O repositório do morfo tem os dez ports, e você trabalha em um fork dele. Você edita
-os roteiros do seu port e, quando corrige algo, o código do port.
+## Where you work
 
-Antes do fork, aceite o convite do autor para o repositório: ele chega por e-mail e
-aparece no GitHub. O morfo é público para leitura, mas só quem foi convidado abre
-issues e pull requests.
+The morfo repository holds the ten ports, and you work in a fork of it. You edit the
+walkthroughs of your port and, when you fix something, the port's code.
 
-As funções de um port são agrupadas em **módulos**, como `nullish`, `strings` e
-`math`. O que cada função deve fazer está em `docs/modules/`, um documento por
-módulo, em inglês, como o código.
+Before you fork, accept the author's invitation to the repository: it arrives by
+e-mail and shows on GitHub. morfo is public to read, but only those who were invited
+open issues and pull requests.
 
-## O caminho
+The functions of a port are grouped in **modules**, such as `nullish`, `strings` and
+`math`. What each function must do is in `docs/modules/`, one document per module,
+in English, like the code.
+
+## The path
 
 ```
 port
-├─ entrada do port
-└─ para cada módulo, um de cada vez
-    ├─ abertura do módulo
-    ├─ funções, uma por vez
-    └─ fechamento do módulo
+├─ port entry
+└─ for each module, one at a time
+    ├─ module opening
+    ├─ functions, one at a time
+    └─ module closing
 ```
 
-Cada etapa é um arquivo que você responde, chamado **roteiro de revisão**, e termina
-com a aprovação do autor. As funções de um módulo só começam depois que a abertura
-dele for aprovada, para ninguém revisar o corpo de uma função cujo nome ou
-assinatura ainda pode mudar.
+Each stage is a file you answer, called a **review walkthrough**, and it ends with
+the author's approval. The functions of a module start only after its opening is
+approved, so that nobody reviews the body of a function whose name or signature may
+still change.
 
-| Etapa | O que você lê do código | O que você faz |
+| Stage | What you read of the code | What you do |
 |---|---|---|
-| Entrada do port | A seção do README do port que diz como rodar os testes. | Roda os testes. |
-| Abertura do módulo | Só a declaração de cada função. O corpo, não. | Confere nome, parâmetros e retorno de cada função. |
-| Função | O arquivo da função e os testes que o roteiro cita. | Confere o comportamento, o custo, os erros e os testes. |
-| Fechamento do módulo | Nenhum código; só os roteiros já respondidos. | Responde uma pergunta, e o módulo está encerrado. |
+| Port entry | The section of the port's README that says how to run the tests. | Run the tests. |
+| Module opening | Only the declaration of each function. Not the body. | Check the name, the parameters and the return of each function. |
+| Function | The function's file and the tests the walkthrough cites. | Check the behaviour, the cost, the errors and the tests. |
+| Module closing | No code; only the walkthroughs already answered. | Answer one question, and the module is closed. |
 
-Espere a aprovação de uma etapa antes de começar a próxima. O port está revisado
-quando todos os módulos estão encerrados. Não há uma revisão final do port inteiro.
+Wait for a stage to be approved before you start the next one. The port is reviewed
+when every module is closed. There is no final review of the whole port.
 
-## Os ports
+## The ports
 
-Cada port em revisão tem a sua página, com a ordem dos módulos e o estado de cada
-etapa:
+Each port under review has its page, with the order of the modules and the state of
+each stage:
 
 - [C++](cplusplus/README.md)
 - [Go](go/README.md)
 - [JavaScript](javascript/README.md)
-- [TypeScript](typescript/README.md), revisado depois do de JavaScript, só no que
-  ele tem de diferente
+- [TypeScript](typescript/README.md), reviewed after JavaScript, only where it
+  differs
 
-Os outros ports ganham a sua página quando a revisão deles for preparada.
+The other ports get their page when their review is prepared.
 
-## O roteiro de revisão
+The pages of the ports and the walkthroughs are in Portuguese for this first review,
+because the first reviewers speak it. The terms in them map to this guide as
+follows: *roteiro* is a walkthrough, *entrada do port* the port entry, *abertura*
+and *fechamento* the module opening and closing.
 
-O roteiro já vem preenchido. Para uma função, por exemplo, ele diz o que ela
-garante, quanto custa e por quê, como falha e qual teste verifica cada coisa,
-apontando as linhas do código. Você não procura: você confere.
+## The review walkthrough
 
-Os roteiros do seu port ficam em `docs/review/<linguagem>/`, com uma pasta por
-módulo. O autor publica primeiro o roteiro da abertura de um módulo e, depois de
-aprová-la, os das funções. Os moldes em branco estão em [templates/](templates/);
-você não precisa lê-los.
+The walkthrough comes filled in. For a function, for example, it says what the
+function guarantees, what it costs and why, how it fails and which test checks each
+thing, pointing at the lines of the code. You do not search: you check.
 
-## As respostas
+The walkthroughs of your port are in `docs/review/<language>/`, one folder per
+module. The author publishes the walkthrough of a module's opening first and, once
+it is approved, those of the functions. The blank templates are in
+[templates/](templates/); you do not need to read them.
 
-Cada parte do roteiro traz as respostas possíveis. A mais comum é uma de três:
+## The answers
 
-- **concordo**;
-- **discordo**;
-- **não sei**. É uma resposta válida, melhor do que um "concordo" por educação.
+Each part of a walkthrough brings the possible answers. The most common is one of
+three:
 
-Um "discordo" só vale se vier com a justificativa que o roteiro pede. A página do
-seu port traz um exemplo completo. Sem a justificativa, ele volta para você
-completar.
+- **agree** (*concordo*);
+- **disagree** (*discordo*);
+- **don't know** (*não sei*). It is a valid answer, better than an "agree" out of
+  politeness.
 
-As partes marcadas "(opcional)" podem ficar em branco, e isso é uma resposta
-completa. Não pedimos que você procure o que pôr nelas.
+A "disagree" counts only with the justification the walkthrough asks for. The page
+of your port has a complete example. Without the justification, it comes back to
+you to complete.
 
-## Como enviar
+The parts marked "(opcional)" may stay blank, and that is a complete answer. We do
+not ask you to look for something to put in them.
 
-- **Um pull request por roteiro**, do seu fork para o `main` do morfo, cada um em um
-  branch próprio. Você responde editando o próprio arquivo: marca as caixas,
-  preenche a coluna "Sua resposta" das tabelas e põe o seu nome e a data no fim.
-- **As mensagens dos commits e o título do pull request são em inglês.** Por
-  exemplo: `docs(review): go, port entry answered`. As respostas do roteiro são em
-  português. Na descrição, diga se você usou IA.
-- **Cada commit leva o seu e-mail real.** Confira com `git config user.email`. O CI
-  recusa um commit cujo e-mail de autor termina em `noreply.github.com`. Esse
-  e-mail fica público no histórico do morfo.
-- **Correções e mudanças vão no mesmo pull request** do roteiro em que apareceram: a
-  correção de um erro, com um teste que falha sem ela; a reescrita de uma função,
-  sem mudar o comportamento; e a troca de nome que o autor aceitou na abertura. O
-  roteiro diz como fazer cada uma.
-- **Depois do merge, atualize o seu fork** e só então comece o próximo roteiro.
+## How to send
 
-## O que o autor faz
+- **One pull request per walkthrough**, from your fork to morfo's `main`, each on a
+  branch of its own. You answer by editing the file itself: tick the boxes, fill
+  the "Sua resposta" column of the tables and put your name and the date at the end.
+- **Commit messages and the pull request title are in English.** For example:
+  `docs(review): go, port entry answered`. The answers in the walkthrough are in
+  Portuguese. In the description, say whether you used AI.
+- **Every commit carries your own e-mail address.** Check it with
+  `git config user.email`. CI refuses a commit whose author address ends in
+  `noreply.github.com`. The address stays public in morfo's history.
+- **Fixes and changes go in the same pull request** as the walkthrough where they
+  came up: the fix of an error, with a test that fails without it; the rewrite of a
+  function, with its behaviour unchanged; and the rename the author accepted in the
+  opening. The walkthrough says how to do each.
+- **After the merge, update your fork**, and only then start the next walkthrough.
 
-O autor lê o pull request e comenta no código, pelo GitHub. Seguem perguntas e
-respostas até a aprovação. Para cada resposta sua que não confirma o roteiro, ele
-escreve a decisão no próprio roteiro:
+## What the author does
 
-- **aceito**: algo muda, no código ou no documento do módulo;
-- **mantido**: fica como está, com o motivo em uma linha.
+The author reads the pull request and comments on the code, on GitHub. Questions and
+answers follow until the approval. For each answer of yours that does not confirm
+the walkthrough, he writes the decision in the walkthrough itself:
 
-Cada observação sua ele classifica como erro (trava a função até ser corrigido),
-pergunta (decidida depois, para os dez ports) ou sugestão.
+- **accepted** (*aceito*): something changes, in the code or in the module's
+  document;
+- **kept** (*mantido*): it stays as it is, with the reason in one line.
 
-O merge do pull request é a aprovação, e só o autor aprova: o GitHub não deixa um
-pull request entrar no `main` sem a aprovação dele. Cada roteiro passa por três
-estados:
+Each observation of yours he sorts as an error (it holds the function until fixed),
+a question (decided later, for the ten ports) or a suggestion.
 
-| Estado | O que significa |
+The merge of the pull request is the approval, and only the author approves: GitHub
+does not let a pull request into `main` without his approval. Each walkthrough goes
+through three states:
+
+| State | What it means |
 |---|---|
-| **Não revisado** | O roteiro está sem respostas. |
-| **Revisado** | Você abriu o pull request, com as respostas, o seu nome e a data. |
-| **Aprovado** | O autor fez o merge. É o fim. |
+| **Not reviewed** (*não revisado*) | The walkthrough has no answers. |
+| **Reviewed** (*revisado*) | You opened the pull request, with the answers, your name and the date. |
+| **Approved** (*aprovado*) | The author merged it. That is the end. |
 
-Um port sem revisor de fora é revisado pelo próprio autor. Como quem escreve não é
-quem aprova, os roteiros desse port param em **revisado pelo autor**.
+A port with no outside reviewer is reviewed by the author himself. Since who writes
+is not who approves, the walkthroughs of that port stop at **reviewed by the
+author** (*revisado pelo autor*).
 
-O CI roda em cada pull request, e o autor só aprova com ele verde. Os seus commits
-entram no morfo como você os fez, com o seu nome e o seu e-mail.
+CI runs on each pull request, and the author approves only when it is green. Your
+commits enter morfo as you made them, with your name and your e-mail address.
 
-## O que fica fora
+## What stays out
 
-- **A formatação.** O CI confere nos ports que têm formatador; em C e C++ ela é
-  feita à mão, por decisão do autor.
-- **O que já foi decidido.** A página do seu port e a abertura de cada módulo citam
-  as decisões que o autor já tomou e que valem ali. Elas não são reabertas. A lista
-  completa está em [decisions.pt-BR.md](../decisions.pt-BR.md).
-- **O que uma função deveria fazer.** Se o documento do módulo não diz nada sobre
-  um caso, ou você discorda dele, escreva nas observações do roteiro da função. O autor decide
-  depois, para os dez ports de uma vez, e isso não trava a função. A abertura de
-  cada módulo cita as perguntas já conhecidas que valem para ele; não é preciso
-  relatá-las de novo. A lista completa está em
-  [open-questions.pt-BR.md](../open-questions.pt-BR.md).
-- **O resto do port.** O README e o build são usados uma vez, na entrada. Exemplos,
-  configuração e comentários gerais não entram nesta revisão.
+- **Formatting.** CI checks it in the ports that have a formatter; in C and C++ it
+  is done by hand, by the author's decision.
+- **What is already decided.** The page of your port and the opening of each module
+  cite the decisions the author has already made that hold there. They are not
+  reopened. The whole list is in [decisions.md](../decisions.md).
+- **What a function should do.** If the module's document says nothing about a
+  case, or you disagree with it, write it in the observations of the function's
+  walkthrough. The author decides later, for the ten ports at once, and it does not
+  hold the function. The opening of each module cites the questions already known
+  that hold for it; there is no need to report them again. The whole list is in
+  [open-questions.md](../open-questions.md).
+- **The rest of the port.** The README and the build are used once, in the port
+  entry. Examples, configuration and general comments are not part of this review.

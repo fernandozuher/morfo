@@ -13,7 +13,7 @@ código, só a declaração de cada função (nome, parâmetros, retorno):
 `typescript/src/or_if_falsy.ts`, linhas 46 a 48. O corpo fica para a etapa das
 funções.
 
-Como responder e enviar está em ["Como enviar"](../../README.md#como-enviar), no
+Como responder e enviar está em ["Como enviar"](../../README.pt-BR.md#como-enviar), no
 guia do revisor.
 
 ## Já decidido e ainda em aberto neste módulo

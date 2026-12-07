@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-  <title id="t">Os quatro passos antes de começar a revisão</title>
-  <desc id="d">1. Licença e uso de IA. 2. Guia do revisor. 3. Fork do morfo no GitHub. 4. Página do seu port. Depois, a revisão começa pela entrada do port.</desc>
+  <title id="t">The four steps before the review starts</title>
+  <desc id="d">1. Licence and use of AI. 2. Reviewer's guide. 3. Fork of morfo on GitHub. 4. The page of your port. Then the review starts with the port entry.</desc>
 
   <rect x="1" y="1" width="718" height="398" rx="14" fill="#ffffff" stroke="#d8dee4"/>
 
@@ -16,22 +16,22 @@
   </g>
 
   <g fill="#1f2328" font-size="17" font-weight="600">
-    <text x="96" y="52">Licença e uso de IA</text>
-    <text x="96" y="124">Guia do revisor</text>
-    <text x="96" y="196">Fork do morfo no GitHub</text>
-    <text x="96" y="268">Página do seu port</text>
+    <text x="96" y="52">Licence and use of AI</text>
+    <text x="96" y="124">Reviewer's guide</text>
+    <text x="96" y="196">Fork of morfo on GitHub</text>
+    <text x="96" y="268">The page of your port</text>
   </g>
 
   <g fill="#59636e" font-size="14">
-    <text x="96" y="74">Qual licença vale para o que você escrever, e como você pode usar IA.</text>
-    <text x="96" y="146">As etapas da revisão, as respostas possíveis e como enviar.</text>
-    <text x="96" y="218">Você trabalha no seu fork e envia pull requests para o morfo.</text>
-    <text x="96" y="290">A ordem dos módulos e o estado de cada etapa.</text>
+    <text x="96" y="74">Which licence holds for what you write, and how you may use AI.</text>
+    <text x="96" y="146">The stages of the review, the possible answers and how to send.</text>
+    <text x="96" y="218">You work in your fork and send pull requests to morfo.</text>
+    <text x="96" y="290">The order of the modules and the state of each stage.</text>
   </g>
 
   <!-- where the review begins -->
   <circle cx="60" cy="344" r="17" fill="#ffffff" stroke="#1a7f4b" stroke-width="3"/>
   <path d="M55 335 L69 344 L55 353 Z" fill="#1a7f4b"/>
-  <text x="96" y="340" fill="#1a7f4b" font-size="17" font-weight="600">A revisão começa</text>
-  <text x="96" y="362" fill="#59636e" font-size="14">A primeira etapa é a entrada do port: rodar os testes.</text>
+  <text x="96" y="340" fill="#1a7f4b" font-size="17" font-weight="600">The review starts</text>
+  <text x="96" y="362" fill="#59636e" font-size="14">The first stage is the port entry: run the tests.</text>
 </svg>

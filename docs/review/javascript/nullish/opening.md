@@ -11,7 +11,7 @@ código, só a declaração de cada função (nome, parâmetros, retorno):
 `javascript/src/or_if_nullish.js`, linha 15, e `javascript/src/or_if_falsy.js`,
 linha 46. O corpo fica para a etapa das funções.
 
-Como responder e enviar está em ["Como enviar"](../../README.md#como-enviar), no
+Como responder e enviar está em ["Como enviar"](../../README.pt-BR.md#como-enviar), no
 guia do revisor.
 
 ## Já decidido e ainda em aberto neste módulo

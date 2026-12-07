@@ -6,7 +6,7 @@ da publicação; o que está em itálico é instrução para quem responde.
 Nesta etapa você roda os testes do port, para saber que o seu ambiente funciona
 antes de revisar qualquer função. É também a única etapa que usa o README e o
 build do port. Como responder e enviar está em
-["Como enviar"](../README.md#como-enviar), no guia do revisor.
+["Como enviar"](../README.pt-BR.md#como-enviar), no guia do revisor.
 
 ## Rodar os testes
 

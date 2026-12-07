@@ -1,4 +1,4 @@
-[Comece aqui](review/start-here.md) · [1 Licença e IA](CONTRIBUTING.pt-BR.md) · [2 Guia do revisor](review/README.md) · [3 Fork](https://github.com/fernandozuher/morfo/fork) · [4 Seu port](review/README.md#os-ports) · Consulta: **Decisões** · [Perguntas em aberto](open-questions.pt-BR.md)
+[Comece aqui](review/start-here.pt-BR.md) · [1 Licença e IA](CONTRIBUTING.pt-BR.md) · [2 Guia do revisor](review/README.pt-BR.md) · [3 Fork](https://github.com/fernandozuher/morfo/fork) · [4 Seu port](review/README.pt-BR.md#os-ports) · Consulta: **Decisões** · [Perguntas em aberto](open-questions.pt-BR.md)
 
 # Decisões tomadas
 

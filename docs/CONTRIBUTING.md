@@ -1,4 +1,4 @@
-[Start here](review/start-here.md) · **1 Licence and AI** · [2 Reviewer's guide](review/README.md) · [3 Fork](https://github.com/fernandozuher/morfo/fork) · [4 Your port](review/README.md#os-ports) · Reference: [Decisions](decisions.md) · [Open questions](open-questions.md)
+[Start here](review/start-here.md) · **1 Licence and AI** · [2 Reviewer's guide](review/README.md) · [3 Fork](https://github.com/fernandozuher/morfo/fork) · [4 Your port](review/README.md#the-ports) · Reference: [Decisions](decisions.md) · [Open questions](open-questions.md)
 
 # Contributing to morfo
 
@@ -52,10 +52,11 @@ has a fixed list of things to check, and ends with an approval by the author.
 How it works is in the [reviewer's guide](review/README.md). A newcomer starts at
 [review/start-here.md](review/start-here.md).
 
-The guide, the review walkthroughs and the answers to them are in Portuguese for
-this first review, because the first reviewers speak it. Code, tests, commit
-messages and the module docs are in English and stay so. This document and the two
-reference lists, [decisions.md](decisions.md) and
+The review walkthroughs, the page of each port and the answers to them are in
+Portuguese for this first review, because the first reviewers speak it. Code,
+tests, commit messages and the module docs are in English and stay so. This
+document, the first page, the reviewer's guide and the two reference lists,
+[decisions.md](decisions.md) and
 [open-questions.md](open-questions.md), are in both languages.
 
 ## Changes after the first review

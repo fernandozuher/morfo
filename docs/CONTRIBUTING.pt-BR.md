@@ -1,4 +1,4 @@
-[Comece aqui](review/start-here.md) · **1 Licença e IA** · [2 Guia do revisor](review/README.md) · [3 Fork](https://github.com/fernandozuher/morfo/fork) · [4 Seu port](review/README.md#os-ports) · Consulta: [Decisões](decisions.pt-BR.md) · [Perguntas em aberto](open-questions.pt-BR.md)
+[Comece aqui](review/start-here.pt-BR.md) · **1 Licença e IA** · [2 Guia do revisor](review/README.pt-BR.md) · [3 Fork](https://github.com/fernandozuher/morfo/fork) · [4 Seu port](review/README.pt-BR.md#os-ports) · Consulta: [Decisões](decisions.pt-BR.md) · [Perguntas em aberto](open-questions.pt-BR.md)
 
 # Como contribuir com o morfo
 
@@ -49,13 +49,14 @@ Nenhuma pessoa aprovou o código ainda. É o que a primeira revisão faz, um por
 vez, um módulo por vez, uma função por vez. Cada etapa é
 pequena, tem uma lista fixa de coisas a conferir e termina com a aprovação do autor.
 
-Como ela funciona está no [guia do revisor](review/README.md). Quem chega agora
-começa por [review/start-here.md](review/start-here.md).
+Como ela funciona está no [guia do revisor](review/README.pt-BR.md). Quem chega agora
+começa por [review/start-here.md](review/start-here.pt-BR.md).
 
-O guia, os roteiros de revisão e as respostas a eles estão em português nesta
-primeira revisão, porque os primeiros revisores falam português. O código, os
-testes, as mensagens de commit e os documentos dos módulos estão em inglês e
-continuam assim. Este documento e as duas listas de consulta, as
+Os roteiros de revisão, a página de cada port e as respostas a eles estão em
+português nesta primeira revisão, porque os primeiros revisores falam português. O
+código, os testes, as mensagens de commit e os documentos dos módulos estão em
+inglês e continuam assim. Este documento, a página inicial, o guia do revisor e as
+duas listas de consulta, as
 [decisões](decisions.pt-BR.md) e as [perguntas em aberto](open-questions.pt-BR.md),
 existem nos dois idiomas.
 

@@ -13,7 +13,7 @@ sobrecargas, nas linhas 37 a 39, 56 a 58, 70 a 72 e 87 a 89; em
 `cplusplus/MorfoLibrary/morfo.nullish-or_if_falsy.ixx`, as linhas 100 a 103. O corpo
 fica para a etapa das funções.
 
-Como responder e enviar está em ["Como enviar"](../../README.md#como-enviar), no
+Como responder e enviar está em ["Como enviar"](../../README.pt-BR.md#como-enviar), no
 guia do revisor.
 
 ## Já decidido e ainda em aberto neste módulo

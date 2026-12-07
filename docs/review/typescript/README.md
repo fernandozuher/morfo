@@ -1,4 +1,4 @@
-[Comece aqui](../start-here.md) · [1 Licença e IA](../../CONTRIBUTING.pt-BR.md) · [2 Guia do revisor](../README.md) · [3 Fork](https://github.com/fernandozuher/morfo/fork) · **4 Seu port** · Consulta: [Decisões](../../decisions.pt-BR.md) · [Perguntas em aberto](../../open-questions.pt-BR.md)
+[Comece aqui](../start-here.pt-BR.md) · [1 Licença e IA](../../CONTRIBUTING.pt-BR.md) · [2 Guia do revisor](../README.pt-BR.md) · [3 Fork](https://github.com/fernandozuher/morfo/fork) · **4 Seu port** · Consulta: [Decisões](../../decisions.pt-BR.md) · [Perguntas em aberto](../../open-questions.pt-BR.md)
 
 # Revisão do port de TypeScript
 
