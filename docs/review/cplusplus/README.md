@@ -8,7 +8,7 @@ coluna "Estado" atualizada.
 
 Em C++, cada módulo do morfo é um módulo da linguagem, e `import morfo;` traz todos:
 `nullish`, por exemplo, é `morfo.nullish`, nos arquivos
-`cplusplus/MorfoLibrary/morfo.nullish*.ixx`.
+`cplusplus/lib/morfo.nullish*.ixx`.
 
 ## Quem revisa este port
 

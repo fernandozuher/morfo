@@ -58,8 +58,8 @@ out-of-tree mechanism computed from the solution file's absolute path:
 | Python     | `PYTHONPATH` environment variable pointing at `morfo/python` |
 | Ruby       | `ruby -I<morfo/ruby/lib>` |
 | Java       | `java -cp <morfo/java/lib's jar> <file>.java` — JEP 330 single-file source launch (compiles and runs in one step) |
-| C          | `clang`/`gcc` invoked directly with `-I <morfo/c/MorfoLibrary/include>` and the library's `.c` files passed alongside yours |
-| C++        | A throwaway `CMakeLists.txt` generated into `tests/.cache/cpp/`, with `add_executable` on your file and `add_subdirectory` on `cplusplus/MorfoLibrary` |
+| C          | `clang`/`gcc` invoked directly with `-I <morfo/c/lib/include>` and the library's `.c` files passed alongside yours |
+| C++        | A throwaway `CMakeLists.txt` generated into `tests/.cache/cpp/`, with `add_executable` on your file and `add_subdirectory` on `cplusplus/lib` |
 | C#         | A throwaway `.csproj` generated into `tests/.cache/csharp/`, same idea with `<ProjectReference>` |
 | Rust       | A throwaway `Cargo.toml` generated into `tests/.cache/rust/`, with `morfo = { path = "<absolute morfo/rust>" }` and `[[bin]] path = "<your file>"`, plus the few crates solutions use directly — `num`, `chrono`, `counter`, `text_io` |
 | Go         | `go run <your file>`, invoked with cwd set to `tests/.cache/go/`, which holds a generated `go.mod` with `replace morfo => <absolute morfo/go>` — Go resolves the module context from the *current directory*, not the source file's location, so this works regardless of where your file lives |

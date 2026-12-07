@@ -9,11 +9,11 @@ set(CMAKE_C_STANDARD 23)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 
-add_subdirectory(MorfoLibrary)
-add_subdirectory(MorfoClient)
+add_subdirectory(lib)
+add_subdirectory(examples)
 
 # include(CTest) defines BUILD_TESTING, on by default; a project pulling in
-# MorfoLibrary by itself never reaches this file and builds no tests.
+# lib/ by itself never reaches this file and builds no tests.
 include(CTest)
 if(BUILD_TESTING)
     add_subdirectory(tests)

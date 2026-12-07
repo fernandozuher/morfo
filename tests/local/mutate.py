@@ -68,14 +68,14 @@ CTEST = ["ctest", "--test-dir", BUILD, "--stop-on-failure", "--timeout", "60"]
 
 TARGETS = {
     "c": Target(
-        ["c/MorfoLibrary/src/lower_bound.c", "c/MorfoLibrary/src/upper_bound.c", "c/MorfoLibrary/src/binary_search.c",
-         "c/MorfoLibrary/src/search.c", "c/MorfoLibrary/src/mismatch.c", "c/MorfoLibrary/src/gcd.c", "c/MorfoLibrary/src/lcm.c",
-         "c/MorfoLibrary/src/mod_pow.c", "c/MorfoLibrary/src/sum.c", "c/MorfoLibrary/src/tokenizer.c", "c/MorfoLibrary/src/parse.h"],
+        ["c/lib/src/lower_bound.c", "c/lib/src/upper_bound.c", "c/lib/src/binary_search.c",
+         "c/lib/src/search.c", "c/lib/src/mismatch.c", "c/lib/src/gcd.c", "c/lib/src/lcm.c",
+         "c/lib/src/mod_pow.c", "c/lib/src/sum.c", "c/lib/src/tokenizer.c", "c/lib/src/parse.h"],
         CMAKE_BUILD, CTEST, "c", io_name="c", setup=configure("-DCMAKE_C_COMPILER", find_c_compiler(), [])),
     "cpp": Target(
-        ["cplusplus/MorfoLibrary/math/morfo.math-gcd.ixx", "cplusplus/MorfoLibrary/math/morfo.math-lcm.ixx",
-         "cplusplus/MorfoLibrary/math/morfo.math-mod_pow.ixx", "cplusplus/MorfoLibrary/math/morfo.math-common.ixx",
-         "cplusplus/MorfoLibrary/io/input/file/morfo.io.input.file-common.ixx"],
+        ["cplusplus/lib/math/morfo.math-gcd.ixx", "cplusplus/lib/math/morfo.math-lcm.ixx",
+         "cplusplus/lib/math/morfo.math-mod_pow.ixx", "cplusplus/lib/math/morfo.math-common.ixx",
+         "cplusplus/lib/io/input/file/morfo.io.input.file-common.ixx"],
         CMAKE_BUILD, CTEST, "cplusplus", io_name="cpp", setup=configure("-DCMAKE_CXX_COMPILER", find_cxx_compiler(), cmake_extra())),
     "java": Target(
         ["java/lib/src/main/java/morfo/search/Search.java", "java/lib/src/main/java/morfo/math/Gcd.java", "java/lib/src/main/java/morfo/math/Lcm.java",

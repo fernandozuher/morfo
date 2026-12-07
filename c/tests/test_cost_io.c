@@ -39,11 +39,11 @@ static void counting_free(void *p) {
 #define realloc counting_realloc
 #define free counting_free
 
-#include "../MorfoLibrary/src/tokenizer.c"
-#include "../MorfoLibrary/src/read.c"
-#include "../MorfoLibrary/src/readln.c"
-#include "../MorfoLibrary/src/skip_input.c"
-#include "../MorfoLibrary/src/skip_input_ln.c"
+#include "../lib/src/tokenizer.c"
+#include "../lib/src/read.c"
+#include "../lib/src/readln.c"
+#include "../lib/src/skip_input.c"
+#include "../lib/src/skip_input_ln.c"
 
 #undef malloc
 #undef realloc

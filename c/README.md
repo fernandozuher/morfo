@@ -18,7 +18,7 @@ cmake --build --preset gcc
 ```
 
 ```bash
-cc -std=c23 -I/path/to/morfo/c/MorfoLibrary/include solution.c -L/path/to/morfo/c/build/gcc/MorfoLibrary -lmorfo
+cc -std=c23 -I/path/to/morfo/c/lib/include solution.c -L/path/to/morfo/c/build/gcc/lib -lmorfo
 ```
 
 Requires C23 — `morfo_reduce_many` uses `auto` type inference, and `morfo_lcm` and

@@ -21,7 +21,7 @@ MORFO_IO_BUILD=build/clang python3 ../tests/run_io.py cpp
 
 A seção do README lista as duas primeiras linhas. A terceira é o que o CI roda a
 mais: os testes de entrada e saída em um processo real, que precisam de Python 3. A
-seção lista ainda `./build/clang/MorfoClient/MorfoClient`, que roda um exemplo e
+seção lista ainda `./build/clang/examples/basic`, que roda um exemplo e
 não faz parte desta etapa.
 
 - [ ] funcionou: os três comandos terminaram sem erro

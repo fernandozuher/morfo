@@ -210,8 +210,8 @@ Use the wrapper the repo ships, not a system Gradle:
 ```bash
 ./gradlew :lib:build                  # compiles and runs the tests
 python3 ../tests/run_io.py java       # the shared I/O fixtures, after the build
-./gradlew :app:run < input.txt        # the example, app/src/main/java/Basic.java
+./gradlew :examples:run < input.txt   # the example, examples/src/main/java/Basic.java
 ```
 
 `Basic.java` is a compact source file (`void main()`, no package): it is there to be
-run and read, not imported, and `app` exists only to run it.
+run and read, not imported, and `examples` exists only to run it.

@@ -76,7 +76,7 @@ def find_c_compiler() -> str:
 
     Both clang and gcc qualify; MSVC never did, which is why the C port
     is built with neither on Windows either (cl.exe has no VLA support in
-    any mode, and real C code here — including MorfoClient.c — uses them).
+    any mode, and real C code here — including examples/basic.c — uses them).
     """
     return require_first_tool("clang-23", "clang-22", "clang", "gcc")
 
@@ -261,7 +261,7 @@ def configure_and_build_cmake(cache: Path, cmakelists: str) -> Path:
 def prepare_cpp(source: Path) -> Runner:
     """Builds the solution against the real morfo module library.
 
-    add_subdirectory() on cplusplus/MorfoLibrary is what keeps this
+    add_subdirectory() on cplusplus/lib is what keeps this
     out-of-tree: the library is compiled from its own sources in place,
     and nothing is copied into the solution's folder or vice versa.
     """
@@ -270,7 +270,7 @@ def prepare_cpp(source: Path) -> Runner:
         cache,
         CPP_CMAKELISTS_TEMPLATE.format(
             import_std_cmake=to_cmake_path(MORFO_ROOT / "cplusplus" / "cmake" / "ImportStd.cmake"),
-            morfo_library_dir=to_cmake_path(MORFO_ROOT / "cplusplus" / "MorfoLibrary"),
+            morfo_library_dir=to_cmake_path(MORFO_ROOT / "cplusplus" / "lib"),
             source=to_cmake_path(source),
         ),
     )
@@ -291,8 +291,8 @@ def prepare_c(source: Path) -> Runner:
     cache = CACHE_DIR / "c"
     cache.mkdir(parents=True, exist_ok=True)
 
-    include_dir = MORFO_ROOT / "c" / "MorfoLibrary" / "include"
-    src_dir = MORFO_ROOT / "c" / "MorfoLibrary" / "src"
+    include_dir = MORFO_ROOT / "c" / "lib" / "include"
+    src_dir = MORFO_ROOT / "c" / "lib" / "src"
     exe = cache / "test_c"
 
     # Globbed rather than listed: a hardcoded list silently links fine and

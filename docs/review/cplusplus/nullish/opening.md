@@ -8,9 +8,9 @@ inglês: as seções "Semantics" e "The falsy set" (linhas 18 a 76), a linha de 
 duas tabelas de "Signature parity" (linhas 115 e 132) e as notas "Mixed-type call
 sites" (linhas 152 a 163) e "Deduction in C++ follows the first argument only"
 (linhas 179 a 185). No código, só a declaração de cada função (nome, parâmetros,
-retorno): em `cplusplus/MorfoLibrary/morfo.nullish-or_if_nullptr.ixx`, as quatro
+retorno): em `cplusplus/lib/morfo.nullish-or_if_nullptr.ixx`, as quatro
 sobrecargas, nas linhas 37 a 39, 56 a 58, 70 a 72 e 87 a 89; em
-`cplusplus/MorfoLibrary/morfo.nullish-or_if_falsy.ixx`, as linhas 100 a 103. O corpo
+`cplusplus/lib/morfo.nullish-or_if_falsy.ixx`, as linhas 100 a 103. O corpo
 fica para a etapa das funções.
 
 Como responder e enviar está em ["Como enviar"](../../README.pt-BR.md#como-enviar), no

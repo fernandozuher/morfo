@@ -21,7 +21,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "build" / "fuzz"
 TARGET = OUT / "fuzz_read"
-SOURCES = sorted((ROOT / "MorfoLibrary" / "src").glob("*.c")) + [
+SOURCES = sorted((ROOT / "lib" / "src").glob("*.c")) + [
     pathlib.Path(__file__).resolve().parent / "fuzz_read.c",
 ]
 SANITIZERS = "-fsanitize=address,undefined"
@@ -70,7 +70,7 @@ def build() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         ["clang", "-std=c2x", "-g", "-O1", SANITIZERS, "-fno-sanitize-recover=all",
-         "-I", str(ROOT / "MorfoLibrary" / "include"), "-I", str(ROOT / "MorfoLibrary" / "src"),
+         "-I", str(ROOT / "lib" / "include"), "-I", str(ROOT / "lib" / "src"),
          *map(str, SOURCES), "-o", str(TARGET)],
         check=True,
     )

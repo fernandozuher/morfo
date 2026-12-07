@@ -7,7 +7,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Morfo.IO", "Morfo.IO\Morfo.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Morfo.Collections", "Morfo.Collections\Morfo.Collections.csproj", "{9380C215-4EB3-405E-9EDD-0545476C9E9B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MorfoClient", "MorfoClient\MorfoClient.csproj", "{51666CF2-8747-45EE-BA34-076A00F39E56}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Basic", "examples\Basic.csproj", "{51666CF2-8747-45EE-BA34-076A00F39E56}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Morfo.Math", "Morfo.Math\Morfo.Math.csproj", "{66C03CA2-DBDA-4C2F-BA1A-77E6E37BAD6D}"
 EndProject
